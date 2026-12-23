@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 import {
   ArrowDownRight,
   ArrowUpRight,
@@ -37,6 +37,7 @@ import {
   SKILLS,
 } from './data/profile';
 import AjilLogo, { AjilMark } from './components/AjilLogo';
+import IntroSplash from './components/IntroSplash';
 
 export default function App() {
   const [mousePos, setMousePos] = useState({ x: 50, y: 20 });
@@ -46,6 +47,11 @@ export default function App() {
   const [expandedProject, setExpandedProject] = useState('product-finder');
   const [activeSection, setActiveSection] = useState('top');
   const [lightboxProject, setLightboxProject] = useState(null);
+  const [introKey, setIntroKey] = useState(0);
+  const [showIntro, setShowIntro] = useState(true);
+  const [navBubble, setNavBubble] = useState({ left: 0, width: 0, visible: false });
+  const navRefs = useRef({});
+  const navLockUntilRef = useRef(0);
 
   // Cursor radial spotlight tracking
   useEffect(() => {
@@ -96,25 +102,71 @@ export default function App() {
     return () => io.disconnect();
   }, []);
 
-  // Track active viewport section for mobile floating thumb-dock
+  // Deterministic scroll-spy for desktop pill nav and mobile thumb-dock
   useEffect(() => {
-    const sectionIds = ['top', 'projects', 'experience', 'ai-work', 'skills', 'contact'];
-    const els = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
-    if (!els.length) return;
-    const sio = new IntersectionObserver(
-      (entries) => {
-        const visible = entries
-          .filter((e) => e.isIntersecting)
-          .sort((a, b) => b.intersectionRatio - a.intersectionRatio);
-        if (visible[0]?.target?.id) {
-          setActiveSection(visible[0].target.id);
+    const ordered = ['projects', 'experience', 'ai-work', 'skills', 'contact'];
+    const computeActive = () => {
+      if (Date.now() < navLockUntilRef.current) return;
+      const doc = document.documentElement;
+      if (window.scrollY < 120) {
+        setActiveSection('top');
+        return;
+      }
+      if (window.scrollY + window.innerHeight >= doc.scrollHeight - 90) {
+        setActiveSection('contact');
+        return;
+      }
+      const cutoff = window.innerHeight * 0.42;
+      let current = 'top';
+      for (const id of ordered) {
+        const el = document.getElementById(id);
+        if (el && el.getBoundingClientRect().top <= cutoff) {
+          current = id;
         }
-      },
-      { threshold: [0.18, 0.45], rootMargin: '-12% 0px -35% 0px' }
-    );
-    els.forEach((el) => sio.observe(el));
-    return () => sio.disconnect();
+      }
+      setActiveSection(current);
+    };
+
+    computeActive();
+    window.addEventListener('scroll', computeActive, { passive: true });
+    window.addEventListener('resize', computeActive);
+    return () => {
+      window.removeEventListener('scroll', computeActive);
+      window.removeEventListener('resize', computeActive);
+    };
   }, []);
+
+  // Measure active desktop nav link to glide frosted pill bubble smoothly
+  useEffect(() => {
+    const syncBubble = () => {
+      const el = navRefs.current[activeSection];
+      if (el) {
+        setNavBubble({
+          left: el.offsetLeft,
+          width: el.offsetWidth,
+          visible: true,
+        });
+      } else {
+        setNavBubble((prev) => (prev.visible ? { ...prev, visible: false } : prev));
+      }
+    };
+    syncBubble();
+    window.addEventListener('resize', syncBubble);
+    return () => window.removeEventListener('resize', syncBubble);
+  }, [activeSection]);
+
+  const handleNavTap = (id) => {
+    navLockUntilRef.current = Date.now() + 720;
+    setActiveSection(id);
+  };
+
+  const dockIdx = (() => {
+    if (activeSection === 'projects') return 1;
+    if (activeSection === 'experience') return 2;
+    if (activeSection === 'ai-work' || activeSection === 'skills') return 3;
+    if (activeSection === 'contact') return 4;
+    return 0;
+  })();
 
   // Close cinema lightbox on Escape
   useEffect(() => {
@@ -134,6 +186,13 @@ export default function App() {
 
   return (
     <div style={styles.page}>
+      {showIntro && (
+        <IntroSplash
+          key={introKey}
+          onComplete={() => setShowIntro(false)}
+        />
+      )}
+
       {/* Top Monochrome Scroll Ribbon */}
       <div style={{ ...styles.progressBar, width: `${scrollPct}%` }} />
 
@@ -153,6 +212,15 @@ export default function App() {
           </a>
 
           <nav className="bw-desktop-nav" style={styles.navLinks} aria-label="Primary navigation">
+            <span
+              aria-hidden="true"
+              style={{
+                ...styles.desktopNavBubble,
+                width: navBubble.width,
+                transform: `translateX(${navBubble.left}px)`,
+                opacity: navBubble.visible ? 1 : 0,
+              }}
+            />
             {[
               ['projects', 'Apps'],
               ['experience', 'Experience'],
@@ -164,11 +232,16 @@ export default function App() {
               return (
                 <a
                   key={id}
+                  ref={(el) => {
+                    navRefs.current[id] = el;
+                  }}
                   href={`#${id}`}
+                  onClick={() => handleNavTap(id)}
                   className="bw-nav-link"
                   style={{
                     ...styles.navItem,
-                    ...(isActive ? styles.navItemActive : {}),
+                    color: isActive ? '#FFFFFF' : '#A1A1AA',
+                    fontWeight: isActive ? 600 : 500,
                   }}
                 >
                   {isActive && <span style={styles.navActiveDot} />}
@@ -354,7 +427,7 @@ export default function App() {
             </div>
             <h2 style={styles.sectionHeading}>Production Mobile & Distribution Systems</h2>
             <p style={styles.sectionLead}>
-              Designed and engineered for real field sales and multi-role supplier commerce—built with Flutter, Django REST APIs, and scalable SQL databases.
+              Designed and engineered for real field sales and multi-role supplier commerce - built with Flutter, Django REST APIs, and scalable SQL databases.
             </p>
           </div>
 
@@ -646,7 +719,7 @@ export default function App() {
                 <span className="mono-font" style={styles.kicker}>05 / CONNECT</span>
                 <h2 style={styles.contactTitle}>Ready for impactful engineering work.</h2>
                 <p style={styles.contactSubtitle}>
-                  Ajil C Shajan · Thrissur, Kerala — reach out for full-stack web, Flutter mobile, or Django REST roles.
+                  Ajil C Shajan · Thrissur, Kerala - reach out for full-stack web, Flutter mobile, or Django REST roles.
                 </p>
               </div>
             </div>
@@ -694,33 +767,59 @@ export default function App() {
 
           <footer style={styles.footer}>
             <span className="mono-font">© {new Date().getFullYear()} AJIL C SHAJAN</span>
-            <span>Thrissur, Kerala · {PROFILE.email}</span>
+            <div style={{ display: 'inline-flex', alignItems: 'center', gap: 14, flexWrap: 'wrap' }}>
+              <span>Thrissur, Kerala · {PROFILE.email}</span>
+              <button
+                type="button"
+                onClick={() => {
+                  window.scrollTo({ top: 0, behavior: 'smooth' });
+                  setIntroKey((k) => k + 1);
+                  setShowIntro(true);
+                }}
+                className="mono-font"
+                style={styles.replayIntroBtn}
+              >
+                Replay Intro ↻
+              </button>
+            </div>
           </footer>
         </section>
       </main>
 
-      {/* FLOATING MOBILE GLASS THUMB-DOCK (AUTO-TRACKS ACTIVE SECTION) */}
+      {/* FLOATING MOBILE GLASS THUMB-DOCK WITH SMOOTH SLIDING BUBBLE */}
       <nav className="bw-mobile-dock" aria-label="Mobile quick navigation">
-        {[
-          { id: 'top', label: 'Hero', Icon: Home },
-          { id: 'projects', label: 'Apps', Icon: Smartphone },
-          { id: 'experience', label: 'Work', Icon: Briefcase },
-          { id: 'ai-work', label: 'AI', Icon: Cpu },
-          { id: 'contact', label: 'Contact', Icon: Send },
-        ].map(({ id, label, Icon }) => {
-          const active = activeSection === id;
-          return (
-            <a
-              key={id}
-              href={`#${id}`}
-              className={`bw-dock-item${active ? ' is-active' : ''}`}
-            >
-              <Icon size={15} color={active ? '#FFFFFF' : '#8E8E98'} />
-              <span>{label}</span>
-              {active && <span className="bw-dock-dot" />}
-            </a>
-          );
-        })}
+        <div className="bw-dock-track">
+          <div
+            aria-hidden="true"
+            className="bw-dock-bubble"
+            style={{ transform: `translateX(${dockIdx * 100}%)` }}
+          >
+            <div className="bw-dock-bubble-inner">
+              <span className="bw-dock-dot" />
+            </div>
+          </div>
+
+          {[
+            { id: 'top', idx: 0, label: 'Hero', Icon: Home },
+            { id: 'projects', idx: 1, label: 'Apps', Icon: Smartphone },
+            { id: 'experience', idx: 2, label: 'Work', Icon: Briefcase },
+            { id: 'ai-work', idx: 3, label: 'AI', Icon: Cpu },
+            { id: 'contact', idx: 4, label: 'Contact', Icon: Send },
+          ].map(({ id, idx, label, Icon }) => {
+            const active = dockIdx === idx;
+            return (
+              <a
+                key={id}
+                href={`#${id}`}
+                onClick={() => handleNavTap(id)}
+                className={`bw-dock-item${active ? ' is-active' : ''}`}
+              >
+                <Icon size={15} color={active ? '#FFFFFF' : '#8E8E98'} />
+                <span>{label}</span>
+              </a>
+            );
+          })}
+        </div>
       </nav>
 
       {/* FULL-SCREEN CINEMA LIGHTBOX FOR APP MOCKUPS */}
@@ -855,6 +954,7 @@ const styles = {
     letterSpacing: '0.08em',
   },
   navLinks: {
+    position: 'relative',
     display: 'flex',
     alignItems: 'center',
     gap: 4,
@@ -863,7 +963,22 @@ const styles = {
     background: 'rgba(255, 255, 255, 0.035)',
     border: '1px solid rgba(255, 255, 255, 0.09)',
   },
+  desktopNavBubble: {
+    position: 'absolute',
+    top: 4,
+    bottom: 4,
+    left: 0,
+    borderRadius: 999,
+    background: 'linear-gradient(180deg, rgba(255, 255, 255, 0.14) 0%, rgba(255, 255, 255, 0.06) 100%)',
+    border: '1px solid rgba(255, 255, 255, 0.2)',
+    boxShadow: 'inset 0 1px 0 rgba(255, 255, 255, 0.15)',
+    transition: 'transform 380ms cubic-bezier(0.28, 1.28, 0.56, 1), width 300ms ease, opacity 220ms ease',
+    pointerEvents: 'none',
+    zIndex: 0,
+  },
   navItem: {
+    position: 'relative',
+    zIndex: 1,
     textDecoration: 'none',
     fontSize: 13,
     fontWeight: 500,
@@ -874,11 +989,6 @@ const styles = {
     alignItems: 'center',
     gap: 6,
     whiteSpace: 'nowrap',
-  },
-  navItemActive: {
-    background: 'rgba(255, 255, 255, 0.09)',
-    color: '#FFFFFF',
-    fontWeight: 600,
   },
   navActiveDot: {
     width: 5,
@@ -1688,6 +1798,15 @@ const styles = {
     flexWrap: 'wrap',
     fontSize: 12.5,
     color: '#71717A',
+  },
+  replayIntroBtn: {
+    background: 'rgba(255, 255, 255, 0.05)',
+    border: '1px solid rgba(255, 255, 255, 0.14)',
+    color: '#D4D4D8',
+    fontSize: 10.5,
+    padding: '4px 10px',
+    borderRadius: 999,
+    cursor: 'pointer',
   },
   mediaBtnReset: {
     width: '100%',
