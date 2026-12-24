@@ -877,60 +877,52 @@ export default function App() {
             <h2 style={styles.sectionHeading}>Education &amp; Honors</h2>
           </div>
 
-          <div className="bw-two-col" style={styles.twoCol}>
-            <div className="bw-card reveal-bw bw-ledger-card-mobile" style={styles.ledgerCard}>
-              <div style={styles.ledgerTitleRow}>
-                <GraduationCap size={18} color="#FF4D5A" />
-                <h3 style={styles.ledgerHeading}>Education</h3>
-              </div>
-              <div style={styles.ledgerRows}>
-                {EDUCATION.map((ed, idx) => (
-                  <div
-                    key={ed.degree}
-                    style={{
-                      ...styles.ledgerItem,
-                      ...styles.timelineItem,
-                      ...(idx === EDUCATION.length - 1 ? { borderBottom: 'none', paddingBottom: 0 } : {}),
-                    }}
-                  >
-                    <div style={styles.ledgerItemTop}>
-                      <strong style={styles.ledgerItemTitle}>{ed.degree}</strong>
-                      <span className="mono-font" style={styles.scoreTag}>{ed.score}</span>
+          <div style={{ display: 'grid', gap: 18 }}>
+            {/* Row 1: Two Balanced Education Cards */}
+            <div className="bw-two-col" style={styles.twoCol}>
+              {EDUCATION.map((ed, idx) => (
+                <div
+                  key={ed.degree}
+                  className="bw-card reveal-bw bw-ledger-card-mobile"
+                  style={{
+                    ...styles.eduCard,
+                    transitionDelay: `${idx * 80}ms`,
+                  }}
+                >
+                  <div style={styles.eduCardTop}>
+                    <div style={styles.eduBadgeGroup}>
+                      <span style={styles.eduIconWrap}>
+                        <GraduationCap size={15} color="#FF4D5A" />
+                      </span>
+                      <span className="mono-font" style={styles.eduPeriod}>{ed.period}</span>
                     </div>
-                    <div style={styles.ledgerSub}>
-                      {ed.school} · {ed.period}
-                    </div>
+                    <span className="mono-font" style={styles.scoreTagCoral}>{ed.score}</span>
                   </div>
-                ))}
-              </div>
+                  <h3 style={styles.eduDegree}>{ed.degree}</h3>
+                  <div style={styles.ledgerSub}>{ed.school}</div>
+                </div>
+              ))}
             </div>
 
-            <div className="bw-card reveal-bw bw-ledger-card-mobile" style={styles.ledgerCard}>
-              <div style={styles.ledgerTitleRow}>
-                <Award size={18} color="#FF4D5A" />
-                <h3 style={styles.ledgerHeading}>Presentations &amp; Achievements</h3>
-              </div>
-              <div style={styles.ledgerRows}>
-                {ACHIEVEMENTS.map((ach, idx) => (
-                  <div
-                    key={ach.title}
-                    style={{
-                      ...styles.ledgerItem,
-                      ...(idx === ACHIEVEMENTS.length - 1 ? { borderBottom: 'none', paddingBottom: 0 } : {}),
-                    }}
-                  >
-                    <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10 }}>
-                      <span className="mono-font" style={styles.achIndex}>
-                        0{idx + 1}
-                      </span>
-                      <div style={{ display: 'grid', gap: 3 }}>
-                        <strong style={styles.ledgerItemTitle}>{ach.title}</strong>
-                        <div style={styles.ledgerSub}>{ach.detail}</div>
-                      </div>
-                    </div>
+            {/* Row 2: 2x2 Bento Grid for Presentations & Achievements */}
+            <div className="bw-two-col" style={styles.twoCol}>
+              {ACHIEVEMENTS.map((ach, idx) => (
+                <div
+                  key={ach.title}
+                  className="bw-card reveal-bw bw-ledger-card-mobile"
+                  style={{
+                    ...styles.achCard,
+                    transitionDelay: `${idx * 70}ms`,
+                  }}
+                >
+                  <div style={styles.achCardTop}>
+                    <span className="mono-font" style={styles.achIndex}>0{idx + 1}</span>
+                    <Award size={14} color="#71717A" />
                   </div>
-                ))}
-              </div>
+                  <strong style={styles.achCardTitle}>{ach.title}</strong>
+                  <div style={styles.ledgerSub}>{ach.detail}</div>
+                </div>
+              ))}
             </div>
           </div>
         </section>
@@ -2000,9 +1992,81 @@ const styles = {
     background: 'rgba(255, 77, 90, 0.12)',
     border: '1px solid rgba(255, 77, 90, 0.35)',
     borderRadius: 6,
-    padding: '2px 6px',
+    padding: '2px 7px',
     flexShrink: 0,
-    marginTop: 2,
+  },
+  eduCard: {
+    background: '#0C0C0E',
+    border: '1px solid rgba(255, 255, 255, 0.14)',
+    borderRadius: 18,
+    padding: '20px 22px',
+    display: 'grid',
+    gap: 8,
+    alignContent: 'start',
+  },
+  eduCardTop: {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    gap: 10,
+    marginBottom: 4,
+  },
+  eduBadgeGroup: {
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: 9,
+  },
+  eduIconWrap: {
+    width: 30,
+    height: 30,
+    borderRadius: 9,
+    background: 'rgba(255, 77, 90, 0.1)',
+    border: '1px solid rgba(255, 77, 90, 0.28)',
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  eduPeriod: {
+    fontSize: 11,
+    color: '#A1A1AA',
+    letterSpacing: '0.06em',
+  },
+  scoreTagCoral: {
+    padding: '3px 10px',
+    borderRadius: 999,
+    background: '#141418',
+    border: '1px solid rgba(255, 255, 255, 0.22)',
+    color: '#FFFFFF',
+    fontSize: 11.5,
+    fontWeight: 700,
+  },
+  eduDegree: {
+    margin: 0,
+    fontSize: 16,
+    fontWeight: 800,
+    color: '#FFFFFF',
+    lineHeight: 1.3,
+  },
+  achCard: {
+    background: '#0C0C0E',
+    border: '1px solid rgba(255, 255, 255, 0.11)',
+    borderRadius: 16,
+    padding: '18px 20px',
+    display: 'grid',
+    gap: 7,
+    alignContent: 'start',
+  },
+  achCardTop: {
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'space-between',
+    marginBottom: 2,
+  },
+  achCardTitle: {
+    fontSize: 14.5,
+    fontWeight: 700,
+    color: '#FFFFFF',
+    lineHeight: 1.35,
   },
   ledgerItemTop: {
     display: 'flex',
