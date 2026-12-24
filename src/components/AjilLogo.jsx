@@ -78,16 +78,17 @@ export function LogoVideoMark({
         position: 'relative',
         width: size,
         height: size,
-        borderRadius: Math.round(size * 0.24),
+        borderRadius: borderless ? 0 : Math.round(size * 0.24),
         overflow: 'hidden',
         background: borderless ? 'transparent' : '#060709',
         border: borderless ? 'none' : '1px solid rgba(255, 255, 255, 0.14)',
+        mixBlendMode: borderless ? 'lighten' : 'normal',
         flexShrink: 0,
         maskImage: borderless
-          ? 'radial-gradient(circle at center, black 54%, transparent 96%)'
+          ? 'radial-gradient(circle at center, black 46%, transparent 92%)'
           : undefined,
         WebkitMaskImage: borderless
-          ? 'radial-gradient(circle at center, black 54%, transparent 96%)'
+          ? 'radial-gradient(circle at center, black 46%, transparent 92%)'
           : undefined,
       }}
     >
@@ -107,8 +108,8 @@ export function LogoVideoMark({
           objectFit: 'cover',
           objectPosition: '50% 50%',
           transform: 'scale(1.06)',
-          filter: borderless ? 'contrast(1.12) brightness(0.98)' : 'contrast(1.2) brightness(0.96)',
-          mixBlendMode: 'lighten',
+          filter: borderless ? 'contrast(1.18) brightness(0.96)' : 'contrast(1.2) brightness(0.96)',
+          mixBlendMode: borderless ? 'normal' : 'lighten',
           display: 'block',
           pointerEvents: 'none',
         }}

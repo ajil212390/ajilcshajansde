@@ -49,8 +49,8 @@ export default function IntroSplash({ onComplete }) {
       <div
         style={{
           ...st.stage,
-          opacity: isLifting ? 0 : 1,
-          transform: isLifting ? 'translateY(-18px) scale(0.985)' : 'translateY(0) scale(1)',
+          opacity: isLifting ? 0 : undefined,
+          transform: isLifting ? 'translateY(-18px) scale(0.985)' : 'none',
         }}
       >
         <div style={st.emblemShell}>
@@ -88,7 +88,7 @@ const st = {
     inset: 0,
     zIndex: 999,
     background:
-      'radial-gradient(circle at 50% 45%, #16181D 0%, #0C0D10 42%, #050507 100%)',
+      'radial-gradient(circle at 50% 45%, #121418 0%, #090A0D 46%, #050507 100%)',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
@@ -108,8 +108,6 @@ const st = {
     pointerEvents: 'none',
   },
   stage: {
-    position: 'relative',
-    zIndex: 2,
     display: 'grid',
     justifyItems: 'center',
     textAlign: 'center',
