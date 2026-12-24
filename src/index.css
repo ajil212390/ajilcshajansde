@@ -402,19 +402,6 @@ a {
   animation: introRoleFade 640ms cubic-bezier(0.16, 1, 0.3, 1) 260ms both;
 }
 
-@keyframes introProgressSweep {
-  0% {
-    transform: scaleX(0);
-  }
-  100% {
-    transform: scaleX(1);
-  }
-}
-
-.intro-progress-fill {
-  animation: introProgressSweep 3150ms cubic-bezier(0.25, 0.85, 0.4, 1) forwards;
-}
-
 @keyframes introHaloPulse {
   0% {
     opacity: 0;
