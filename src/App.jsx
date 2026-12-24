@@ -53,6 +53,7 @@ export default function App() {
     () => typeof window === 'undefined' || new URLSearchParams(window.location.search).get('nointro') !== '1'
   );
   const [introRevealing, setIntroRevealing] = useState(false);
+  const heroReady = !showIntro || introRevealing;
   const [navBubble, setNavBubble] = useState({ left: 0, width: 0, visible: false });
   const [navHidden, setNavHidden] = useState(false);
   const [mobileProjTab, setMobileProjTab] = useState({
@@ -367,7 +368,7 @@ export default function App() {
           >
             <div className="bw-hero-grid" style={styles.heroGrid}>
               <div style={styles.heroLeft}>
-                <div className="hero-enter-1" style={styles.heroBadges}>
+                <div className={heroReady ? 'hero-enter-1' : 'hero-wait'} style={styles.heroBadges}>
                   <span style={styles.statusPill}>
                     <span style={styles.coralDot} className="coral-beacon" />
                     <span className="mono-font">{PROFILE.fullName.toUpperCase()}</span>
@@ -378,7 +379,7 @@ export default function App() {
                   </span>
                 </div>
 
-                <div className="hero-enter-2">
+                <div className={heroReady ? 'hero-enter-2' : 'hero-wait'}>
                   <div className="mono-font" style={styles.tickerRow}>
                     <span style={{ color: '#FF4D5A' }}>&gt;_</span>
                     <span key={roleIdx} className="ticker-swap" style={styles.tickerRole}>
@@ -391,11 +392,11 @@ export default function App() {
                   </h1>
                 </div>
 
-                <p className="hero-enter-3 bw-hero-copy" style={styles.heroCopy}>
+                <p className={`${heroReady ? 'hero-enter-3' : 'hero-wait'} bw-hero-copy`} style={styles.heroCopy}>
                   {PROFILE.summary}
                 </p>
 
-                <div className="hero-enter-4 bw-hero-ctas" style={styles.heroCtas}>
+                <div className={`${heroReady ? 'hero-enter-4' : 'hero-wait'} bw-hero-ctas`} style={styles.heroCtas}>
                   <a href="#projects" className="bw-btn" style={styles.whiteBtn}>
                     <span>Explore Mobile Projects</span>
                     <ArrowDownRight size={16} />
@@ -424,7 +425,7 @@ export default function App() {
                   </a>
                 </div>
 
-                <div className="hero-enter-4 bw-hero-metrics" style={styles.metricsBar}>
+                <div className={`${heroReady ? 'hero-enter-5' : 'hero-wait'} bw-hero-metrics`} style={styles.metricsBar}>
                   {PROFILE.metrics.map((m) => (
                     <div key={m.label} style={styles.metricCell}>
                       <span className="mono-font" style={styles.metricLbl}>{m.label}</span>
@@ -435,43 +436,45 @@ export default function App() {
               </div>
 
               {/* Right: Sleek Glass Spec Index Over Background */}
-              <aside
-                className="hero-enter-3 bw-float bw-holo-card"
-                style={styles.heroSpecCard}
-              >
-                <div style={styles.specCoralAccentLine} />
-                <div style={styles.specTop}>
-                  <div style={styles.specTitleGroup}>
-                    <Terminal size={14} color="#FF4D5A" />
-                    <span className="mono-font" style={styles.specTitle}>SYSTEM.PROFILE</span>
+              <div className={heroReady ? 'hero-enter-right' : 'hero-wait'}>
+                <aside
+                  className="bw-float bw-holo-card"
+                  style={styles.heroSpecCard}
+                >
+                  <div style={styles.specCoralAccentLine} />
+                  <div style={styles.specTop}>
+                    <div style={styles.specTitleGroup}>
+                      <Terminal size={14} color="#FF4D5A" />
+                      <span className="mono-font" style={styles.specTitle}>SYSTEM.PROFILE</span>
+                    </div>
+                    <span className="mono-font" style={styles.specTag}>ONLINE</span>
                   </div>
-                  <span className="mono-font" style={styles.specTag}>ONLINE</span>
-                </div>
 
-                <div style={styles.specRows}>
-                  <div style={styles.specRow}>
-                    <span className="mono-font" style={styles.specKey}>ROLE</span>
-                    <span style={styles.specVal}>Jr. Software Consultant</span>
+                  <div style={styles.specRows}>
+                    <div style={styles.specRow}>
+                      <span className="mono-font" style={styles.specKey}>ROLE</span>
+                      <span style={styles.specVal}>Jr. Software Consultant</span>
+                    </div>
+                    <div style={styles.specRow}>
+                      <span className="mono-font" style={styles.specKey}>FLAGSHIP</span>
+                      <span style={styles.specVal}>Product Finder & Van Sales</span>
+                    </div>
+                    <div style={styles.specRow}>
+                      <span className="mono-font" style={styles.specKey}>BACKEND</span>
+                      <span style={styles.specVal}>Python · Django DRF · MySQL</span>
+                    </div>
+                    <div style={{ ...styles.specRow, borderBottom: 'none' }}>
+                      <span className="mono-font" style={styles.specKey}>FRONTEND</span>
+                      <span style={styles.specVal}>React.js · Flutter · Dart</span>
+                    </div>
                   </div>
-                  <div style={styles.specRow}>
-                    <span className="mono-font" style={styles.specKey}>FLAGSHIP</span>
-                    <span style={styles.specVal}>Product Finder & Van Sales</span>
-                  </div>
-                  <div style={styles.specRow}>
-                    <span className="mono-font" style={styles.specKey}>BACKEND</span>
-                    <span style={styles.specVal}>Python · Django DRF · MySQL</span>
-                  </div>
-                  <div style={{ ...styles.specRow, borderBottom: 'none' }}>
-                    <span className="mono-font" style={styles.specKey}>FRONTEND</span>
-                    <span style={styles.specVal}>React.js · Flutter · Dart</span>
-                  </div>
-                </div>
 
-                <a href="#projects" style={styles.specFooterLink}>
-                  <span>Jump to featured mobile builds</span>
-                  <ChevronRight size={15} />
-                </a>
-              </aside>
+                  <a href="#projects" style={styles.specFooterLink}>
+                    <span>Jump to featured mobile builds</span>
+                    <ChevronRight size={15} />
+                  </a>
+                </aside>
+              </div>
             </div>
           </div>
         </section>

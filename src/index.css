@@ -80,6 +80,28 @@ a {
   }
 }
 
+@keyframes heroSlideFromLeft {
+  0% {
+    opacity: 0;
+    transform: translate3d(-44px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes heroSlideFromRight {
+  0% {
+    opacity: 0;
+    transform: translate3d(52px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
 @keyframes bgSlowZoom {
   0% {
     transform: scale(1.02);
@@ -146,20 +168,38 @@ a {
   }
 }
 
+.hero-wait {
+  opacity: 0;
+}
+
 .hero-enter-1 {
-  animation: heroRise 650ms cubic-bezier(0.22, 1, 0.36, 1) 40ms both;
+  animation: heroSlideFromLeft 780ms cubic-bezier(0.16, 1, 0.3, 1) 80ms both;
+  will-change: transform, opacity;
 }
 
 .hero-enter-2 {
-  animation: heroRise 720ms cubic-bezier(0.22, 1, 0.36, 1) 140ms both;
+  animation: heroSlideFromLeft 860ms cubic-bezier(0.16, 1, 0.3, 1) 170ms both;
+  will-change: transform, opacity;
 }
 
 .hero-enter-3 {
-  animation: heroRise 780ms cubic-bezier(0.22, 1, 0.36, 1) 240ms both;
+  animation: heroSlideFromLeft 880ms cubic-bezier(0.16, 1, 0.3, 1) 270ms both;
+  will-change: transform, opacity;
 }
 
 .hero-enter-4 {
-  animation: heroRise 840ms cubic-bezier(0.22, 1, 0.36, 1) 340ms both;
+  animation: heroSlideFromLeft 900ms cubic-bezier(0.16, 1, 0.3, 1) 370ms both;
+  will-change: transform, opacity;
+}
+
+.hero-enter-5 {
+  animation: heroSlideFromLeft 900ms cubic-bezier(0.16, 1, 0.3, 1) 460ms both;
+  will-change: transform, opacity;
+}
+
+.hero-enter-right {
+  animation: heroSlideFromRight 920ms cubic-bezier(0.16, 1, 0.3, 1) 220ms both;
+  will-change: transform, opacity;
 }
 
 .hero-bg-kenburns {
