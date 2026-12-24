@@ -2,30 +2,62 @@ import React, { useEffect, useRef, useState } from 'react';
 import { LogoVideoMark } from './AjilLogo';
 
 /**
- * Synchronized pure-black architectural opening reveal: both the slashing logo
- * animation and technical headline animate together from a uniform matte-black surface.
+ * Synchronized pure-black architectural opening reveal:
+ * 1) Plays the slashing logo animation & technical title together from pure black.
+ * 2) Smoothly FLIP-glides the exact center logo directly into the header navbar slot
+ *    via GPU translate3d + scale while the veil dissolves seamlessly underneath.
  */
-export default function IntroSplash({ onComplete }) {
-  const [phase, setPhase] = useState('enter'); // 'enter' | 'lift' | 'done'
+export default function IntroSplash({ targetRef, onDocked, onComplete }) {
+  const [phase, setPhase] = useState('enter'); // 'enter' | 'docking' | 'done'
   const [started, setStarted] = useState(false);
-  const liftedRef = useRef(false);
+  const [flyTransform, setFlyTransform] = useState('translate3d(0px, 0px, 0) scale(1)');
+  const [flyOpacity, setFlyOpacity] = useState(1);
+  const logoWrapRef = useRef(null);
+  const triggeredRef = useRef(false);
 
-  const triggerLift = () => {
-    if (liftedRef.current) return;
-    liftedRef.current = true;
-    setPhase('lift');
+  const triggerDock = () => {
+    if (triggeredRef.current) return;
+    triggeredRef.current = true;
+
+    const fromEl = logoWrapRef.current;
+    const toEl = targetRef?.current;
+
+    if (fromEl && toEl) {
+      const from = fromEl.getBoundingClientRect();
+      const to = toEl.getBoundingClientRect();
+      if (from.width > 0 && to.width > 0) {
+        const dx = to.left + to.width / 2 - (from.left + from.width / 2);
+        const dy = to.top + to.height / 2 - (from.top + from.height / 2);
+        const scale = to.width / from.width;
+        setFlyTransform(`translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`);
+      } else {
+        setFlyTransform('translate3d(0px, -180px, 0) scale(0.42)');
+        setFlyOpacity(0);
+      }
+    } else {
+      setFlyTransform('translate3d(0px, -180px, 0) scale(0.42)');
+      setFlyOpacity(0);
+    }
+
+    setPhase('docking');
+    setTimeout(() => {
+      onDocked?.();
+    }, 620);
+    setTimeout(() => {
+      setFlyOpacity(0);
+    }, 670);
     setTimeout(() => {
       setPhase('done');
       onComplete?.();
-    }, 800);
+    }, 840);
   };
 
   useEffect(() => {
+    window.scrollTo?.(0, 0);
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    // Safety fallback if video start event is throttled in restricted environments
     const startGuard = setTimeout(() => setStarted(true), 450);
-    const fallbackTimer = setTimeout(triggerLift, 3900);
+    const fallbackTimer = setTimeout(triggerDock, 3850);
     return () => {
       clearTimeout(startGuard);
       clearTimeout(fallbackTimer);
@@ -35,59 +67,75 @@ export default function IntroSplash({ onComplete }) {
 
   if (phase === 'done') return null;
 
-  const isLifting = phase === 'lift';
+  const isDocking = phase === 'docking';
 
   return (
     <div
       aria-label="Portfolio opening screen"
       style={{
-        ...st.curtain,
-        opacity: isLifting ? 0 : 1,
-        transform: isLifting ? 'translateY(-100%)' : 'translateY(0%)',
-        borderBottomLeftRadius: isLifting ? 40 : 0,
-        borderBottomRightRadius: isLifting ? 40 : 0,
+        ...st.root,
+        pointerEvents: isDocking ? 'none' : 'auto',
       }}
     >
+      {/* Fullscreen Pure Black Veil (fades smoothly to reveal Hero) */}
       <div
+        aria-hidden="true"
         style={{
-          ...st.stage,
-          opacity: isLifting ? 0 : undefined,
-          transform: isLifting ? 'translateY(-16px) scale(0.985)' : 'none',
+          ...st.curtain,
+          opacity: isDocking ? 0 : 1,
         }}
-      >
-        <div style={st.emblemShell}>
+      />
+
+      {/* Centered Stage in shared blending context so LogoVideoMark glides cleanly */}
+      <div style={st.stageLayer} aria-hidden={isDocking}>
+        <div
+          ref={logoWrapRef}
+          style={{
+            ...st.flyLogoWrap,
+            transform: flyTransform,
+            opacity: flyOpacity,
+          }}
+        >
           <LogoVideoMark
             size={96}
             playbackRate={1.25}
             borderless
             onStart={() => setStarted(true)}
-            onEnded={() => setTimeout(triggerLift, 220)}
+            onEnded={() => setTimeout(triggerDock, 180)}
           />
         </div>
 
-        <div style={st.textMask}>
-          <div
-            className={started ? 'intro-name-slide' : undefined}
-            style={{ ...st.techHeadline, opacity: started ? undefined : 0 }}
-          >
-            <span>BUILD</span>
-            <span style={st.coralSep}>/</span>
-            <span>SCALE</span>
-            <span style={st.coralSep}>/</span>
-            <span>SHIP</span>
-          </div>
-        </div>
-
         <div
-          className={started ? 'intro-line-draw' : undefined}
-          style={{ ...st.coralLine, opacity: started ? undefined : 0 }}
-        />
-
-        <div
-          className={`mono-font${started ? ' intro-role-fade' : ''}`}
-          style={{ ...st.roleLine, opacity: started ? undefined : 0 }}
+          style={{
+            ...st.textBlock,
+            opacity: isDocking ? 0 : 1,
+            transform: isDocking ? 'translate3d(0, 10px, 0)' : 'translate3d(0, 0, 0)',
+          }}
         >
-          API · MOBILE · WEB ARCHITECTURE
+          <div style={st.textMask}>
+            <div
+              className={started ? 'intro-name-slide' : undefined}
+              style={{ ...st.techHeadline, opacity: started ? undefined : 0 }}
+            >
+              <span>BUILD</span>
+              <span style={st.coralSep}>/</span>
+              <span>SCALE</span>
+              <span style={st.coralSep}>/</span>
+              <span>SHIP</span>
+            </div>
+          </div>
+
+          <div
+            className={started ? 'intro-line-draw' : undefined}
+            style={{ ...st.coralLine, opacity: started ? undefined : 0 }}
+          />
+
+          <div
+            className={`mono-font${started ? ' intro-role-fade' : ''}`}
+            style={{ ...st.roleLine, opacity: started ? undefined : 0 }}
+          >
+            API · MOBILE · WEB ARCHITECTURE
+          </div>
         </div>
       </div>
     </div>
@@ -95,34 +143,45 @@ export default function IntroSplash({ onComplete }) {
 }
 
 const st = {
-  curtain: {
+  root: {
     position: 'fixed',
     inset: 0,
-    zIndex: 999,
-    background: '#050507',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    transition:
-      'transform 800ms cubic-bezier(0.22, 1, 0.36, 1), opacity 660ms cubic-bezier(0.22, 1, 0.36, 1), border-radius 580ms ease',
-    overflow: 'hidden',
+    zIndex: 998,
   },
-  stage: {
+  curtain: {
+    position: 'absolute',
+    inset: 0,
+    background: '#050507',
+    transition: 'opacity 680ms cubic-bezier(0.22, 1, 0.36, 1)',
+  },
+  stageLayer: {
+    position: 'relative',
+    width: '100%',
+    height: '100%',
     display: 'grid',
+    placeContent: 'center',
     justifyItems: 'center',
     textAlign: 'center',
-    gap: 14,
+    gap: 16,
     padding: '0 24px',
-    transition:
-      'opacity 500ms cubic-bezier(0.22, 1, 0.36, 1), transform 560ms cubic-bezier(0.22, 1, 0.36, 1)',
   },
-  emblemShell: {
-    position: 'relative',
-    width: 112,
-    height: 112,
+  flyLogoWrap: {
+    width: 96,
+    height: 96,
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
+    transformOrigin: 'center center',
+    willChange: 'transform, opacity',
+    transition:
+      'transform 760ms cubic-bezier(0.22, 1, 0.36, 1), opacity 180ms ease',
+  },
+  textBlock: {
+    display: 'grid',
+    justifyItems: 'center',
+    gap: 12,
+    transition:
+      'opacity 300ms cubic-bezier(0.22, 1, 0.36, 1), transform 340ms cubic-bezier(0.22, 1, 0.36, 1)',
   },
   textMask: {
     overflow: 'hidden',

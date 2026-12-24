@@ -146,10 +146,25 @@ export function LogoVideoMark({
   );
 }
 
-export default function AjilLogo({ size = 36, wordmarkSize = 21 }) {
+export default function AjilLogo({
+  size = 36,
+  wordmarkSize = 21,
+  markRef,
+  hideMark = false,
+}) {
   return (
     <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10, whiteSpace: 'nowrap' }}>
-      <LogoVideoMark size={size} loop playbackRate={1.25} borderless />
+      <div
+        ref={markRef}
+        style={{
+          opacity: hideMark ? 0 : 1,
+          transition: 'opacity 180ms ease',
+          display: 'inline-flex',
+          flexShrink: 0,
+        }}
+      >
+        <LogoVideoMark size={size} loop playbackRate={1.25} borderless />
+      </div>
       <span
         style={{
           fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",

@@ -52,6 +52,7 @@ export default function App() {
   const [showIntro, setShowIntro] = useState(
     () => typeof window === 'undefined' || new URLSearchParams(window.location.search).get('nointro') !== '1'
   );
+  const [introDocked, setIntroDocked] = useState(false);
   const [navBubble, setNavBubble] = useState({ left: 0, width: 0, visible: false });
   const [navHidden, setNavHidden] = useState(false);
   const [mobileProjTab, setMobileProjTab] = useState({
@@ -60,6 +61,7 @@ export default function App() {
   });
   const [aiDeckIdx, setAiDeckIdx] = useState(0);
   const [mobileSkillIdx, setMobileSkillIdx] = useState(0);
+  const headerLogoRef = useRef(null);
   const navRefs = useRef({});
   const aiDeckRef = useRef(null);
   const navLockUntilRef = useRef(0);
@@ -234,6 +236,8 @@ export default function App() {
       {showIntro && (
         <IntroSplash
           key={introKey}
+          targetRef={headerLogoRef}
+          onDocked={() => setIntroDocked(true)}
           onComplete={() => setShowIntro(false)}
         />
       )}
@@ -260,7 +264,12 @@ export default function App() {
       >
         <div className="bw-nav-inner" style={styles.navInner}>
           <a href="#top" style={styles.brandLink} aria-label="Ajil Home">
-            <AjilLogo size={36} wordmarkSize={21} />
+            <AjilLogo
+              size={36}
+              wordmarkSize={21}
+              markRef={headerLogoRef}
+              hideMark={showIntro && !introDocked}
+            />
           </a>
 
           <nav className="bw-desktop-nav" style={styles.navLinks} aria-label="Primary navigation">
