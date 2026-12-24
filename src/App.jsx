@@ -494,7 +494,7 @@ export default function App() {
 
         {/* FLAGSHIP MOBILE & FULL-STACK PROJECTS (ASYMMETRIC EDITORIAL LAYOUT) */}
         <section id="projects" className="bw-section-pad" style={styles.section}>
-          <div className="reveal-bw" style={styles.sectionHeader}>
+          <div className="reveal-bw reveal-left" style={styles.sectionHeader}>
             <div style={styles.kickerRow}>
               <span style={styles.coralRule} />
               <span className="mono-font" style={styles.kicker}>01 / FEATURED APPLICATIONS</span>
@@ -514,7 +514,7 @@ export default function App() {
               return (
                 <article
                   key={proj.id}
-                  className="bw-card bw-holo-card reveal-bw bw-split-row bw-proj-card-mobile"
+                  className={`bw-card bw-holo-card reveal-bw ${idx % 2 === 0 ? 'reveal-left' : 'reveal-right'} bw-split-row bw-proj-card-mobile`}
                   style={{
                     ...styles.editorialProjCard,
                     transitionDelay: `${idx * 90}ms`,
@@ -693,7 +693,7 @@ export default function App() {
 
         {/* WORK EXPERIENCE TIMELINE */}
         <section id="experience" className="bw-section-pad" style={styles.section}>
-          <div className="reveal-bw" style={styles.sectionHeader}>
+          <div className="reveal-bw reveal-left" style={styles.sectionHeader}>
             <div style={styles.kickerRow}>
               <span style={styles.coralRule} />
               <span className="mono-font" style={styles.kicker}>02 / EXPERIENCE</span>
@@ -705,7 +705,7 @@ export default function App() {
             {EXPERIENCE.map((exp, idx) => (
               <div
                 key={exp.company}
-                className="bw-card reveal-bw"
+                className={`bw-card reveal-bw ${idx % 2 === 0 ? 'reveal-left' : 'reveal-right'}`}
                 style={{
                   ...styles.expCard,
                   transitionDelay: `${idx * 100}ms`,
@@ -739,7 +739,7 @@ export default function App() {
 
         {/* SELECTED AI & COMPUTER VISION PROJECTS */}
         <section id="ai-work" className="bw-section-pad" style={styles.section}>
-          <div className="reveal-bw" style={styles.sectionHeader}>
+          <div className="reveal-bw reveal-left" style={styles.sectionHeader}>
             <div style={styles.kickerRow}>
               <span style={styles.coralRule} />
               <span className="mono-font" style={styles.kicker}>03 / RESEARCH & AI SYSTEMS</span>
@@ -759,7 +759,7 @@ export default function App() {
             {SELECTED_PROJECTS.map((item, idx) => (
               <div
                 key={item.title}
-                className="bw-card reveal-bw"
+                className={`bw-card reveal-bw ${idx % 2 === 0 ? 'reveal-left' : 'reveal-right'}`}
                 style={{
                   ...styles.secCard,
                   transitionDelay: `${idx * 90}ms`,
@@ -796,7 +796,7 @@ export default function App() {
 
         {/* TECHNICAL SKILLS */}
         <section id="skills" className="bw-section-pad" style={styles.section}>
-          <div className="reveal-bw" style={styles.sectionHeader}>
+          <div className="reveal-bw reveal-left" style={styles.sectionHeader}>
             <div style={styles.kickerRow}>
               <span style={styles.coralRule} />
               <span className="mono-font" style={styles.kicker}>04 / CAPABILITIES</span>
@@ -855,7 +855,7 @@ export default function App() {
             {SKILLS.map((grp, idx) => (
               <div
                 key={grp.group}
-                className="bw-card reveal-bw"
+                className={`bw-card reveal-bw ${idx % 2 === 0 ? 'reveal-left' : 'reveal-right'}`}
                 style={{
                   ...styles.skillBox,
                   transitionDelay: `${idx * 70}ms`,
@@ -880,7 +880,7 @@ export default function App() {
 
         {/* EDUCATION */}
         <section id="education" className="bw-section-pad" style={styles.section}>
-          <div className="reveal-bw" style={styles.sectionHeader}>
+          <div className="reveal-bw reveal-left" style={styles.sectionHeader}>
             <div style={styles.kickerRow}>
               <span style={styles.coralRule} />
               <span className="mono-font" style={styles.kicker}>05 / ACADEMIC FOUNDATION</span>
@@ -892,7 +892,7 @@ export default function App() {
             {EDUCATION.map((ed, idx) => (
               <div
                 key={ed.degree}
-                className="bw-card reveal-bw bw-ledger-card-mobile"
+                className={`bw-card reveal-bw ${idx % 2 === 0 ? 'reveal-left' : 'reveal-right'} bw-ledger-card-mobile`}
                 style={{
                   ...styles.eduCard,
                   transitionDelay: `${idx * 80}ms`,
@@ -916,7 +916,7 @@ export default function App() {
 
         {/* PRESENTATIONS, HONORS & ACHIEVEMENTS */}
         <section id="achievements" className="bw-section-pad" style={styles.section}>
-          <div className="reveal-bw" style={styles.sectionHeader}>
+          <div className="reveal-bw reveal-left" style={styles.sectionHeader}>
             <div style={styles.kickerRow}>
               <span style={styles.coralRule} />
               <span className="mono-font" style={styles.kicker}>06 / RECOGNITION &amp; LEADERSHIP</span>
@@ -928,7 +928,7 @@ export default function App() {
             {ACHIEVEMENTS.map((ach, idx) => (
               <div
                 key={ach.title}
-                className="bw-card reveal-bw bw-ledger-card-mobile"
+                className={`bw-card reveal-bw ${idx % 2 === 0 ? 'reveal-left' : 'reveal-right'} bw-ledger-card-mobile`}
                 style={{
                   ...styles.achCard,
                   transitionDelay: `${idx * 70}ms`,

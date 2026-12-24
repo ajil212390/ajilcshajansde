@@ -261,9 +261,39 @@ a {
     transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
-.reveal-bw.is-visible {
+.reveal-bw.reveal-left {
+  transform: translate3d(-44px, 0, 0);
+  transition: opacity 720ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 720ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+.reveal-bw.reveal-right {
+  transform: translate3d(44px, 0, 0);
+  transition: opacity 720ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 720ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+.reveal-bw.is-visible,
+.reveal-bw.reveal-left.is-visible,
+.reveal-bw.reveal-right.is-visible {
   opacity: 1;
   transform: translate3d(0, 0, 0);
+}
+
+.bw-card.reveal-bw.reveal-left.is-visible:hover,
+.bw-card.reveal-bw.reveal-right.is-visible:hover {
+  transform: translateY(-4px);
+}
+
+@media (max-width: 768px) {
+  .reveal-bw.reveal-left {
+    transform: translate3d(-24px, 0, 0);
+  }
+  .reveal-bw.reveal-right {
+    transform: translate3d(24px, 0, 0);
+  }
 }
 
 @keyframes mobileMorphIn {
