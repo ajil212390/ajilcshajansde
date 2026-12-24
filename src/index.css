@@ -943,6 +943,7 @@ a {
     height: 48px !important;
     border-radius: 13px !important;
   }
+  .bw-contact-badge > div,
   .bw-contact-badge img,
   .bw-contact-badge svg {
     width: 48px !important;

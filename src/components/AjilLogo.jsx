@@ -1,12 +1,9 @@
-import React from 'react';
+import React, { useEffect, useRef } from 'react';
 
 /**
- * Faceted luxury Swiss-tech "A" monogram with optional slicing assembly animation
- * (one-shot on the loading screen, rhythmic loop in the profile card).
+ * Faceted luxury Swiss-tech "A" monogram SVG mark for static crisp UI (navbar).
  */
-export function AjilMark({ size = 38, animated = false, loop = false }) {
-  const mode = loop ? 'slice-loop' : animated ? 'slice-once' : '';
-
+export function AjilMark({ size = 38 }) {
   return (
     <svg
       width={size}
@@ -33,32 +30,94 @@ export function AjilMark({ size = 38, animated = false, loop = false }) {
         strokeOpacity="0.22"
         strokeWidth="1.5"
       />
-      <path
-        className={mode ? `${mode}-p1` : undefined}
-        d="M28.4 15H35.4L26.8 35.6L13.2 46.8L28.4 15Z"
-        fill="#FFFFFF"
-      />
-      <path
-        className={mode ? `${mode}-p2` : undefined}
-        d="M25.4 38.4L21.8 48H14.2L25.4 38.4Z"
-        fill="#FFFFFF"
-      />
-      <path
-        className={mode ? `${mode}-p3` : undefined}
-        d="M36.8 16.2L45.4 34.4L37.8 37.4L33.2 26.8L36.8 16.2Z"
-        fill="#FFFFFF"
-      />
-      <path
-        className={mode ? `${mode}-p4` : undefined}
-        d="M39.8 40.4L46.8 36.8L51 48H44L39.8 40.4Z"
-        fill="#FFFFFF"
-      />
-      <path
-        className={mode ? `${mode}-coral` : undefined}
-        d="M23.4 48L27.8 37.8L45.8 35L23.4 48Z"
-        fill="#FF4D5A"
-      />
+      <path d="M28.4 15H35.4L26.8 35.6L13.2 46.8L28.4 15Z" fill="#FFFFFF" />
+      <path d="M25.4 38.4L21.8 48H14.2L25.4 38.4Z" fill="#FFFFFF" />
+      <path d="M36.8 16.2L45.4 34.4L37.8 37.4L33.2 26.8L36.8 16.2Z" fill="#FFFFFF" />
+      <path d="M39.8 40.4L46.8 36.8L51 48H44L39.8 40.4Z" fill="#FFFFFF" />
+      <path d="M23.4 48L27.8 37.8L45.8 35L23.4 48Z" fill="#FF4D5A" />
     </svg>
+  );
+}
+
+/**
+ * Seamless high-speed slashing video logo mark blended into dark obsidian surfaces.
+ * Tightly crops the center 1:1 emblem area to maintain exact badge sizing and exclude corner marks.
+ */
+export function LogoVideoMark({
+  size = 56,
+  loop = false,
+  playbackRate = 2.0,
+  onEnded,
+  borderless = false,
+}) {
+  const vidRef = useRef(null);
+
+  useEffect(() => {
+    const v = vidRef.current;
+    if (!v) return;
+    const applySpeed = () => {
+      try {
+        v.playbackRate = playbackRate;
+      } catch {
+        // Ignore if browser restricts playbackRate before ready
+      }
+    };
+    applySpeed();
+    v.addEventListener('loadedmetadata', applySpeed);
+    v.addEventListener('play', applySpeed);
+    return () => {
+      v.removeEventListener('loadedmetadata', applySpeed);
+      v.removeEventListener('play', applySpeed);
+    };
+  }, [playbackRate]);
+
+  return (
+    <div
+      style={{
+        position: 'relative',
+        width: size,
+        height: size,
+        borderRadius: Math.round(size * 0.24),
+        overflow: 'hidden',
+        background: '#050507',
+        border: borderless ? 'none' : '1px solid rgba(255, 255, 255, 0.16)',
+        flexShrink: 0,
+      }}
+    >
+      <video
+        ref={vidRef}
+        src="/ajil-logo-anim.mp4"
+        poster="/ajil-logo.png"
+        autoPlay
+        muted
+        playsInline
+        loop={loop}
+        onEnded={onEnded}
+        aria-label="Animated Ajil logo"
+        style={{
+          width: '100%',
+          height: '100%',
+          objectFit: 'cover',
+          objectPosition: '50% 50%',
+          transform: 'scale(1.06)',
+          filter: 'contrast(1.26) brightness(0.94)',
+          mixBlendMode: 'lighten',
+          display: 'block',
+          pointerEvents: 'none',
+        }}
+      />
+      {/* Soft vignette edge mask so video blends cleanly into surrounding card */}
+      <span
+        aria-hidden="true"
+        style={{
+          position: 'absolute',
+          inset: 0,
+          boxShadow: 'inset 0 0 8px 2px #050507',
+          borderRadius: 'inherit',
+          pointerEvents: 'none',
+        }}
+      />
+    </div>
   );
 }
 

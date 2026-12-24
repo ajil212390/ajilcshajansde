@@ -1,26 +1,31 @@
-import React, { useEffect, useState } from 'react';
-import { AjilMark } from './AjilLogo';
+import React, { useEffect, useRef, useState } from 'react';
+import { LogoVideoMark } from './AjilLogo';
 
 /**
- * Architectural opening reveal featuring the faceted "A" logo slicing assembly,
- * precision dot-grid depth, technical kinetic title, and silk curtain lift.
+ * Architectural opening reveal featuring the fast-paced slashing video logo mark
+ * blended into the exact badge space, followed by a silk curtain lift.
  */
 export default function IntroSplash({ onComplete }) {
   const [phase, setPhase] = useState('enter'); // 'enter' | 'lift' | 'done'
+  const liftedRef = useRef(false);
+
+  const triggerLift = () => {
+    if (liftedRef.current) return;
+    liftedRef.current = true;
+    setPhase('lift');
+    setTimeout(() => {
+      setPhase('done');
+      onComplete?.();
+    }, 580);
+  };
 
   useEffect(() => {
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    const liftTimer = setTimeout(() => {
-      setPhase('lift');
-    }, 1550);
-    const doneTimer = setTimeout(() => {
-      setPhase('done');
-      onComplete?.();
-    }, 2170);
+    // Failsafe timer if autoplay finishes early or stalls (~2.15s at 2.15x playback)
+    const fallbackTimer = setTimeout(triggerLift, 2150);
     return () => {
-      clearTimeout(liftTimer);
-      clearTimeout(doneTimer);
+      clearTimeout(fallbackTimer);
       document.body.style.overflow = prev;
     };
   }, []);
@@ -39,7 +44,6 @@ export default function IntroSplash({ onComplete }) {
         borderBottomRightRadius: isLifting ? 36 : 0,
       }}
     >
-      {/* Subtle Architectural Dot-Grid + Atmospheric Spotlight */}
       <div style={st.dotGrid} aria-hidden="true" />
       <div style={st.spotlight} aria-hidden="true" />
 
@@ -47,19 +51,21 @@ export default function IntroSplash({ onComplete }) {
         style={{
           ...st.stage,
           opacity: isLifting ? 0 : 1,
-          transform: isLifting ? 'translateY(-24px) scale(0.98)' : 'translateY(0) scale(1)',
+          transform: isLifting ? 'translateY(-22px) scale(0.98)' : 'translateY(0) scale(1)',
         }}
       >
-        {/* Slicing Faceted A Logo + Precision Pulse Halo */}
+        {/* Exact 88x88 badge space inside 116x116 emblemShell */}
         <div style={st.emblemShell}>
           <div className="intro-halo-pulse" style={st.haloRing} aria-hidden="true" />
           <div style={st.logoBadgeWrap}>
-            <AjilMark size={88} animated />
-            <span aria-hidden="true" className="intro-sheen-bar" style={st.sheenBar} />
+            <LogoVideoMark
+              size={88}
+              playbackRate={2.15}
+              onEnded={() => setTimeout(triggerLift, 160)}
+            />
           </div>
         </div>
 
-        {/* Technical Masked Editorial Title Reveal */}
         <div style={st.textMask}>
           <div className="intro-name-slide" style={st.techHeadline}>
             <span>BUILD</span>
@@ -70,7 +76,6 @@ export default function IntroSplash({ onComplete }) {
           </div>
         </div>
 
-        {/* Thin coral-to-white laser draw hairline */}
         <div className="intro-line-draw" style={st.coralLine} />
 
         <div className="mono-font intro-role-fade" style={st.roleLine}>
@@ -91,7 +96,7 @@ const st = {
     alignItems: 'center',
     justifyContent: 'center',
     transition:
-      'transform 620ms cubic-bezier(0.76, 0, 0.24, 1), border-radius 450ms ease',
+      'transform 580ms cubic-bezier(0.76, 0, 0.24, 1), border-radius 450ms ease',
     boxShadow: '0 24px 80px rgba(0, 0, 0, 0.95)',
     overflow: 'hidden',
   },
@@ -148,13 +153,6 @@ const st = {
     borderRadius: 22,
     overflow: 'hidden',
     boxShadow: '0 24px 56px rgba(0, 0, 0, 0.85), 0 0 40px rgba(255, 77, 90, 0.16)',
-  },
-  sheenBar: {
-    position: 'absolute',
-    inset: 0,
-    background:
-      'linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.32) 50%, transparent 70%)',
-    pointerEvents: 'none',
   },
   textMask: {
     overflow: 'hidden',
