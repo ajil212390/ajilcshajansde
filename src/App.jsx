@@ -130,7 +130,7 @@ export default function App() {
 
   // Deterministic scroll-spy for desktop pill nav and mobile thumb-dock
   useEffect(() => {
-    const ordered = ['projects', 'experience', 'ai-work', 'skills', 'contact'];
+    const ordered = ['projects', 'experience', 'ai-work', 'skills', 'education', 'achievements', 'contact'];
     const computeActive = () => {
       if (Date.now() < navLockUntilRef.current) return;
       const doc = document.documentElement;
@@ -138,11 +138,15 @@ export default function App() {
         setActiveSection('top');
         return;
       }
-      if (window.scrollY + window.innerHeight >= doc.scrollHeight - 90) {
+      const contactEl = document.getElementById('contact');
+      if (
+        window.scrollY + window.innerHeight >= doc.scrollHeight - 110 ||
+        (contactEl && contactEl.getBoundingClientRect().top <= window.innerHeight * 0.65)
+      ) {
         setActiveSection('contact');
         return;
       }
-      const cutoff = window.innerHeight * 0.42;
+      const cutoff = window.innerHeight * 0.44;
       let current = 'top';
       for (const id of ordered) {
         const el = document.getElementById(id);
@@ -189,7 +193,7 @@ export default function App() {
   const dockIdx = (() => {
     if (activeSection === 'projects') return 1;
     if (activeSection === 'experience') return 2;
-    if (activeSection === 'ai-work' || activeSection === 'skills') return 3;
+    if (['ai-work', 'skills', 'education', 'achievements'].includes(activeSection)) return 3;
     if (activeSection === 'contact') return 4;
     return 0;
   })();
@@ -828,7 +832,11 @@ export default function App() {
               </div>
               <div className="bw-mobile-skill-grid">
                 {SKILLS[mobileSkillIdx].items.map((sk) => (
-                  <div key={sk} className="bw-mobile-skill-cell">
+                  <div
+                    key={sk}
+                    className="bw-mobile-skill-cell"
+                    style={sk.length > 14 ? { gridColumn: '1 / -1' } : undefined}
+                  >
                     <span style={styles.skillIconBadge}>
                       <TechIcon name={sk} size={14} />
                     </span>
@@ -937,18 +945,21 @@ export default function App() {
         {/* CONTACT FINALE WITH BESPOKE Ajil LOGO */}
         <section id="contact" className="bw-section-pad bw-footer-safe" style={styles.contactSection}>
           <div className="bw-card reveal-bw bw-contact-card" style={styles.contactCard}>
-            <div style={styles.contactProfileRow}>
-              <div style={styles.contactLogoBadge} className="bw-beacon">
-                <AjilMark size={64} />
+            <div className="bw-contact-head" style={styles.contactProfileRow}>
+              <div style={styles.contactLogoBadge} className="bw-beacon bw-contact-badge">
+                <AjilMark size={56} />
               </div>
-              <div>
+              <div style={{ minWidth: 0 }}>
                 <span className="mono-font" style={styles.kicker}>07 / CONNECT</span>
-                <h2 style={styles.contactTitle}>Ready for impactful engineering work.</h2>
-                <p style={styles.contactSubtitle}>
+                <h2 className="bw-contact-title" style={styles.contactTitle}>Ready for impactful engineering work.</h2>
+                <p className="bw-desktop-only" style={styles.contactSubtitle}>
                   Ajil C Shajan · Thrissur, Kerala - reach out for full-stack web, Flutter mobile, or Django REST roles.
                 </p>
               </div>
             </div>
+            <p className="bw-mobile-only" style={{ ...styles.contactSubtitle, marginTop: 0 }}>
+              Ajil C Shajan · Thrissur, Kerala - open to full-stack web, Flutter mobile &amp; Django REST roles.
+            </p>
 
             <div className="bw-contact-btns" style={styles.contactBtns}>
               <a href={`mailto:${PROFILE.email}`} className="bw-btn" style={styles.whiteBtn}>
@@ -991,9 +1002,9 @@ export default function App() {
             </div>
           </div>
 
-          <footer style={styles.footer}>
+          <footer className="bw-footer-mobile" style={styles.footer}>
             <span className="mono-font">© {new Date().getFullYear()} AJIL C SHAJAN</span>
-            <div style={{ display: 'inline-flex', alignItems: 'center', gap: 14, flexWrap: 'wrap' }}>
+            <div className="bw-footer-meta" style={{ display: 'inline-flex', alignItems: 'center', gap: 14, flexWrap: 'wrap' }}>
               <span>Thrissur, Kerala · {PROFILE.email}</span>
               <button
                 type="button"

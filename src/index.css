@@ -802,7 +802,28 @@ a {
     transform: scale(0.975) !important;
   }
   .bw-contact-card {
-    padding: 20px 18px !important;
+    padding: 18px 16px !important;
+    gap: 14px !important;
+    border-radius: 20px !important;
+  }
+  .bw-contact-head {
+    flex-wrap: nowrap !important;
+    align-items: center !important;
+    gap: 14px !important;
+  }
+  .bw-contact-badge {
+    width: 48px !important;
+    height: 48px !important;
+    border-radius: 13px !important;
+  }
+  .bw-contact-badge img {
+    width: 48px !important;
+    height: 48px !important;
+    border-radius: 13px !important;
+  }
+  .bw-contact-title {
+    font-size: 1.25rem !important;
+    line-height: 1.2 !important;
   }
   .bw-contact-btns {
     display: grid !important;
@@ -815,6 +836,16 @@ a {
   }
   .bw-contact-btns > * {
     justify-content: center;
+  }
+  .bw-footer-mobile {
+    flex-direction: column !important;
+    align-items: center !important;
+    text-align: center !important;
+    gap: 10px !important;
+  }
+  .bw-footer-meta {
+    justify-content: center !important;
+    gap: 10px !important;
   }
 }
 
