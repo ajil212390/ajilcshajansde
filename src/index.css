@@ -931,6 +931,158 @@ a {
     padding: 18px 16px !important;
     border-radius: 18px !important;
   }
+  /* Mobile Experience Timeline */
+  .bw-exp-timeline {
+    position: relative;
+    display: grid;
+    gap: 14px;
+    padding-left: 20px;
+  }
+  .bw-exp-timeline::before {
+    content: '';
+    position: absolute;
+    left: 5px;
+    top: 18px;
+    bottom: 18px;
+    width: 1.5px;
+    background: linear-gradient(
+      180deg,
+      rgba(255, 77, 90, 0.72) 0%,
+      rgba(255, 255, 255, 0.16) 55%,
+      rgba(255, 255, 255, 0.06) 100%
+    );
+  }
+  .bw-exp-tl-item {
+    position: relative;
+  }
+  .bw-exp-tl-node {
+    position: absolute;
+    left: -19px;
+    top: 20px;
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background: #27272a;
+    border: 1.5px solid rgba(255, 255, 255, 0.35);
+    z-index: 2;
+  }
+  .bw-exp-tl-node.is-current {
+    background: #ff4d5a;
+    border-color: #ff4d5a;
+    box-shadow: 0 0 0 4px rgba(255, 77, 90, 0.18), 0 0 12px rgba(255, 77, 90, 0.55);
+  }
+  .bw-exp-mob-card {
+    border-radius: 16px;
+    background: #0c0c0e;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    overflow: hidden;
+  }
+  .bw-exp-mob-card.is-current {
+    background: linear-gradient(180deg, rgba(255, 77, 90, 0.055) 0%, #0c0c0e 42%);
+    border-color: rgba(255, 77, 90, 0.3);
+  }
+  .bw-exp-mob-trigger {
+    width: 100%;
+    padding: 14px 15px;
+    background: transparent;
+    border: none;
+    text-align: left;
+    display: grid;
+    gap: 8px;
+    cursor: pointer;
+    -webkit-tap-highlight-color: transparent;
+  }
+  .bw-exp-mob-meta {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+  }
+  .bw-exp-mob-period {
+    font-size: 10.5px;
+    font-weight: 600;
+    letter-spacing: 0.04em;
+    color: #a1a1aa;
+  }
+  .bw-exp-mob-live {
+    padding: 2px 7px;
+    border-radius: 999px;
+    background: rgba(255, 77, 90, 0.16);
+    border: 1px solid rgba(255, 77, 90, 0.48);
+    color: #ff7b85;
+    font-size: 9.5px;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+  }
+  .bw-exp-mob-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .bw-exp-mob-role {
+    margin: 0;
+    font-size: 16px;
+    font-weight: 800;
+    line-height: 1.22;
+    letter-spacing: -0.02em;
+    color: #ffffff;
+  }
+  .bw-exp-mob-company {
+    margin-top: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 12.5px;
+    font-weight: 500;
+    color: #b4b4c0;
+    line-height: 1.3;
+  }
+  .bw-exp-mob-chevron {
+    width: 28px;
+    height: 28px;
+    border-radius: 9px;
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    background: rgba(255, 255, 255, 0.04);
+    color: #a1a1aa;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: transform 240ms cubic-bezier(0.22, 1, 0.36, 1), color 200ms ease, border-color 200ms ease;
+  }
+  .bw-exp-mob-chevron.is-open {
+    transform: rotate(90deg);
+    color: #ff4d5a;
+    border-color: rgba(255, 77, 90, 0.4);
+  }
+  .bw-exp-mob-body {
+    padding: 0 15px 15px;
+    border-top: 1px solid rgba(255, 255, 255, 0.07);
+  }
+  .bw-exp-mob-list {
+    list-style: none;
+    margin: 12px 0 0;
+    padding: 0;
+    display: grid;
+    gap: 10px;
+  }
+  .bw-exp-mob-li {
+    display: grid;
+    grid-template-columns: 7px minmax(0, 1fr);
+    gap: 10px;
+    align-items: start;
+    font-size: 13px;
+    line-height: 1.54;
+    color: #c4c4cc;
+  }
+  .bw-exp-mob-bullet {
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: rgba(255, 77, 90, 0.85);
+    margin-top: 7px;
+  }
   .bw-seg-bar {
     position: relative;
     display: grid;

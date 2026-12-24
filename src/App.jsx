@@ -62,6 +62,7 @@ export default function App() {
   });
   const [aiDeckIdx, setAiDeckIdx] = useState(0);
   const [mobileSkillIdx, setMobileSkillIdx] = useState(0);
+  const [expandedExpIdx, setExpandedExpIdx] = useState(0);
   const navRefs = useRef({});
   const aiDeckRef = useRef(null);
   const navLockUntilRef = useRef(0);
@@ -701,7 +702,63 @@ export default function App() {
             <h2 style={styles.sectionHeading}>Professional Roles</h2>
           </div>
 
-          <div style={styles.expStack}>
+          {/* Mobile: Sleek Vertical Timeline with Expandable Role Cards */}
+          <div className="bw-mobile-only bw-exp-timeline">
+            {EXPERIENCE.map((exp, idx) => {
+              const isOpen = expandedExpIdx === idx;
+              return (
+                <div
+                  key={`mob-${exp.company}`}
+                  className={`bw-exp-tl-item reveal-bw ${idx % 2 === 0 ? 'reveal-left' : 'reveal-right'}${exp.current ? ' is-current' : ''}`}
+                  style={{ transitionDelay: `${idx * 90}ms` }}
+                >
+                  <span className={`bw-exp-tl-node${exp.current ? ' is-current' : ''}`} aria-hidden="true" />
+                  <div className={`bw-exp-mob-card${exp.current ? ' is-current' : ''}`}>
+                    <button
+                      type="button"
+                      className="bw-exp-mob-trigger"
+                      onClick={() => setExpandedExpIdx(isOpen ? -1 : idx)}
+                      aria-expanded={isOpen}
+                    >
+                      <div className="bw-exp-mob-meta">
+                        <span className="mono-font bw-exp-mob-period">{exp.period}</span>
+                        {exp.current && <span className="mono-font bw-exp-mob-live">CURRENT</span>}
+                      </div>
+
+                      <div className="bw-exp-mob-head">
+                        <div style={{ minWidth: 0 }}>
+                          <h3 className="bw-exp-mob-role">{exp.role}</h3>
+                          <div className="bw-exp-mob-company">
+                            <Briefcase size={12} color={exp.current ? '#FF4D5A' : '#71717A'} />
+                            <span>{exp.company}</span>
+                          </div>
+                        </div>
+                        <span className={`bw-exp-mob-chevron${isOpen ? ' is-open' : ''}`} aria-hidden="true">
+                          <ChevronRight size={15} />
+                        </span>
+                      </div>
+                    </button>
+
+                    {isOpen && (
+                      <div className="bw-exp-mob-body bw-morph-pane">
+                        <ul className="bw-exp-mob-list">
+                          {exp.bullets.map((b) => (
+                            <li key={b} className="bw-exp-mob-li">
+                              <span className="bw-exp-mob-bullet" aria-hidden="true" />
+                              <span>{b}</span>
+                            </li>
+                          ))}
+                        </ul>
+                      </div>
+                    )}
+                  </div>
+                </div>
+              );
+            })}
+          </div>
+
+          {/* Desktop: Full Editorial Experience Stack */}
+          <div className="bw-desktop-only" style={styles.expStack}>
             {EXPERIENCE.map((exp, idx) => (
               <div
                 key={exp.company}
