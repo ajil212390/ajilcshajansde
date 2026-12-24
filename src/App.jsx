@@ -38,6 +38,7 @@ import {
 } from './data/profile';
 import AjilLogo, { AjilMark } from './components/AjilLogo';
 import IntroSplash from './components/IntroSplash';
+import TechIcon from './components/TechIcon';
 
 export default function App() {
   const [mousePos, setMousePos] = useState({ x: 50, y: 20 });
@@ -828,7 +829,9 @@ export default function App() {
               <div className="bw-mobile-skill-grid">
                 {SKILLS[mobileSkillIdx].items.map((sk) => (
                   <div key={sk} className="bw-mobile-skill-cell">
-                    <span style={styles.skillBulletDot} />
+                    <span style={styles.skillIconBadge}>
+                      <TechIcon name={sk} size={14} />
+                    </span>
                     <span>{sk}</span>
                   </div>
                 ))}
@@ -854,7 +857,8 @@ export default function App() {
                 <div style={styles.techStrip}>
                   {grp.items.map((sk) => (
                     <span key={sk} style={styles.skillPill}>
-                      {sk}
+                      <TechIcon name={sk} size={14} />
+                      <span>{sk}</span>
                     </span>
                   ))}
                 </div>
@@ -1926,13 +1930,27 @@ const styles = {
     color: '#FFFFFF',
   },
   skillPill: {
-    padding: '5px 11px',
-    borderRadius: 8,
+    padding: '6px 11px',
+    borderRadius: 9,
     background: '#141417',
     border: '1px solid rgba(255, 255, 255, 0.12)',
     color: '#E4E4E7',
     fontSize: 12.5,
     fontWeight: 500,
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: 7,
+  },
+  skillIconBadge: {
+    width: 24,
+    height: 24,
+    borderRadius: 7,
+    background: '#141418',
+    border: '1px solid rgba(255, 255, 255, 0.12)',
+    display: 'inline-flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+    flexShrink: 0,
   },
   ledgerCard: {
     background: '#0C0C0E',
