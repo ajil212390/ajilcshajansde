@@ -439,15 +439,15 @@ a {
 }
 
 .intro-name-slide {
-  animation: introNameSlide 760ms cubic-bezier(0.16, 1, 0.3, 1) 360ms both;
+  animation: introNameSlide 720ms cubic-bezier(0.16, 1, 0.3, 1) 40ms both;
 }
 
 .intro-line-draw {
-  animation: introLineGrow 700ms cubic-bezier(0.16, 1, 0.3, 1) 580ms both;
+  animation: introLineGrow 680ms cubic-bezier(0.16, 1, 0.3, 1) 180ms both;
 }
 
 .intro-role-fade {
-  animation: introRoleFade 640ms cubic-bezier(0.16, 1, 0.3, 1) 700ms both;
+  animation: introRoleFade 640ms cubic-bezier(0.16, 1, 0.3, 1) 260ms both;
 }
 
 @keyframes introHaloPulse {
@@ -671,7 +671,7 @@ a {
     position: fixed;
     left: 50%;
     bottom: 14px;
-    transform: translateX(-50%);
+    transform: translate(-50%, 0);
     z-index: 60;
     width: calc(100% - 24px);
     max-width: 420px;
@@ -683,6 +683,12 @@ a {
     backdrop-filter: blur(24px) saturate(170%);
     -webkit-backdrop-filter: blur(24px) saturate(170%);
     box-shadow: 0 20px 48px rgba(0, 0, 0, 0.82), inset 0 1px 0 rgba(255, 255, 255, 0.14);
+    transition: transform 320ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease;
+  }
+  .bw-mobile-dock.is-scrolling {
+    transform: translate(-50%, 140%) !important;
+    opacity: 0 !important;
+    pointer-events: none;
   }
   .bw-dock-track {
     position: relative;
@@ -774,6 +780,20 @@ a {
   .bw-hero-headline {
     font-size: clamp(1.95rem, 8.2vw, 2.55rem) !important;
     line-height: 1.06 !important;
+  }
+  .bw-hero-copy {
+    padding-left: 0 !important;
+    border-left: none !important;
+    font-size: 14.5px !important;
+    line-height: 1.62 !important;
+    color: #b4b4c0 !important;
+  }
+  .bw-phone-btn {
+    white-space: nowrap !important;
+    font-size: 12px !important;
+    padding: 0 8px !important;
+    gap: 5px !important;
+    letter-spacing: -0.015em;
   }
   .bw-hero-ctas {
     display: grid !important;

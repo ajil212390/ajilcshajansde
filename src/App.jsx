@@ -53,7 +53,7 @@ export default function App() {
     () => typeof window === 'undefined' || new URLSearchParams(window.location.search).get('nointro') !== '1'
   );
   const [navBubble, setNavBubble] = useState({ left: 0, width: 0, visible: false });
-  const [mobileHeroTab, setMobileHeroTab] = useState('overview');
+  const [navHidden, setNavHidden] = useState(false);
   const [mobileProjTab, setMobileProjTab] = useState({
     'product-finder': 'about',
     'van-sales': 'about',
@@ -63,6 +63,7 @@ export default function App() {
   const navRefs = useRef({});
   const aiDeckRef = useRef(null);
   const navLockUntilRef = useRef(0);
+  const scrollStopTimerRef = useRef(null);
 
   const syncDeckIdx = (el, setter, count) => {
     if (!el || !el.firstElementChild) return;
@@ -90,16 +91,30 @@ export default function App() {
     return () => window.removeEventListener('pointermove', onMove);
   }, []);
 
-  // Scroll reading progress bar
+  // Scroll reading progress bar + classic auto-hide navbar while scrolling
   useEffect(() => {
     const onScroll = () => {
       const doc = document.documentElement;
       const max = doc.scrollHeight - window.innerHeight;
       setScrollPct(max > 0 ? Math.min(100, (window.scrollY / max) * 100) : 0);
+
+      if (window.scrollY > 40) {
+        setNavHidden(true);
+        if (scrollStopTimerRef.current) clearTimeout(scrollStopTimerRef.current);
+        scrollStopTimerRef.current = setTimeout(() => {
+          setNavHidden(false);
+        }, 230);
+      } else {
+        if (scrollStopTimerRef.current) clearTimeout(scrollStopTimerRef.current);
+        setNavHidden(false);
+      }
     };
     onScroll();
     window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
+    return () => {
+      window.removeEventListener('scroll', onScroll);
+      if (scrollStopTimerRef.current) clearTimeout(scrollStopTimerRef.current);
+    };
   }, []);
 
   // Kinetic hero role ticker
@@ -234,8 +249,15 @@ export default function App() {
         }}
       />
 
-      {/* STICKY EDITORIAL NAVBAR (WITH BESPOKE A MONOGRAM + Ajil. LOGO) */}
-      <header style={styles.navWrap}>
+      {/* STICKY EDITORIAL NAVBAR (HIDES WHILE SCROLLING, REAPPEARS WHEN STOPPED) */}
+      <header
+        style={{
+          ...styles.navWrap,
+          transform: navHidden ? 'translateY(-110%)' : 'translateY(0)',
+          opacity: navHidden ? 0 : 1,
+          pointerEvents: navHidden ? 'none' : 'auto',
+        }}
+      >
         <div className="bw-nav-inner" style={styles.navInner}>
           <a href="#top" style={styles.brandLink} aria-label="Ajil Home">
             <AjilLogo size={36} wordmarkSize={21} />
@@ -355,88 +377,52 @@ export default function App() {
                   </h1>
                 </div>
 
-                {/* Mobile Interactive Hero Switcher (Overview vs Live System Spec) */}
-                <div className="bw-mobile-only bw-seg-bar hero-enter-3" style={{ gridTemplateColumns: '1fr 1fr' }}>
-                  <span
-                    aria-hidden="true"
-                    className="bw-seg-indicator"
-                    style={{
-                      width: 'calc(50% - 4px)',
-                      transform: `translateX(${mobileHeroTab === 'spec' ? '100%' : '0%'})`,
-                    }}
-                  />
-                  <button
-                    type="button"
-                    onClick={() => setMobileHeroTab('overview')}
-                    className={`bw-seg-btn${mobileHeroTab === 'overview' ? ' is-active' : ''}`}
+                <p className="hero-enter-3 bw-hero-copy" style={styles.heroCopy}>
+                  {PROFILE.summary}
+                </p>
+
+                <div className="hero-enter-4 bw-hero-ctas" style={styles.heroCtas}>
+                  <a href="#projects" className="bw-btn" style={styles.whiteBtn}>
+                    <span>Explore Mobile Projects</span>
+                    <ArrowDownRight size={16} />
+                  </a>
+                  <a
+                    href={PROFILE.githubUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="bw-btn"
+                    style={styles.ghostBtn}
                   >
-                    Overview &amp; Links
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => setMobileHeroTab('spec')}
-                    className={`bw-seg-btn${mobileHeroTab === 'spec' ? ' is-active' : ''}`}
+                    <Github size={15} />
+                    <span>GitHub</span>
+                    <ArrowUpRight size={14} />
+                  </a>
+                  <a
+                    href={PROFILE.linkedinUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="bw-btn linkedin-btn"
+                    style={styles.linkedinBtn}
                   >
-                    System Profile
-                  </button>
+                    <Linkedin size={15} color="#FFFFFF" />
+                    <span>LinkedIn</span>
+                    <ArrowUpRight size={14} />
+                  </a>
                 </div>
 
-                {/* Desktop View + Mobile Overview Mode */}
-                <div
-                  key={`hero-${mobileHeroTab}`}
-                  className={mobileHeroTab === 'overview' ? 'bw-morph-pane' : 'bw-desktop-only'}
-                  style={{ display: 'grid', gap: 16 }}
-                >
-                  <p className="hero-enter-3" style={styles.heroCopy}>
-                    {PROFILE.summary}
-                  </p>
-
-                  <div className="hero-enter-4 bw-hero-ctas" style={styles.heroCtas}>
-                    <a href="#projects" className="bw-btn" style={styles.whiteBtn}>
-                      <span>Explore Mobile Projects</span>
-                      <ArrowDownRight size={16} />
-                    </a>
-                    <a
-                      href={PROFILE.githubUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="bw-btn"
-                      style={styles.ghostBtn}
-                    >
-                      <Github size={15} />
-                      <span>GitHub</span>
-                      <ArrowUpRight size={14} />
-                    </a>
-                    <a
-                      href={PROFILE.linkedinUrl}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="bw-btn linkedin-btn"
-                      style={styles.linkedinBtn}
-                    >
-                      <Linkedin size={15} color="#FFFFFF" />
-                      <span>LinkedIn</span>
-                      <ArrowUpRight size={14} />
-                    </a>
-                  </div>
-
-                  <div className="hero-enter-4 bw-hero-metrics" style={styles.metricsBar}>
-                    {PROFILE.metrics.map((m) => (
-                      <div key={m.label} style={styles.metricCell}>
-                        <span className="mono-font" style={styles.metricLbl}>{m.label}</span>
-                        <strong style={styles.metricVal}>{m.value}</strong>
-                      </div>
-                    ))}
-                  </div>
+                <div className="hero-enter-4 bw-hero-metrics" style={styles.metricsBar}>
+                  {PROFILE.metrics.map((m) => (
+                    <div key={m.label} style={styles.metricCell}>
+                      <span className="mono-font" style={styles.metricLbl}>{m.label}</span>
+                      <strong style={styles.metricVal}>{m.value}</strong>
+                    </div>
+                  ))}
                 </div>
               </div>
 
-              {/* Right: Glass Spec Index (Desktop always visible; Mobile shown inside System Profile tab) */}
+              {/* Right: Sleek Glass Spec Index Over Background */}
               <aside
-                key={`spec-${mobileHeroTab}`}
-                className={`hero-enter-3 bw-float bw-holo-card${
-                  mobileHeroTab === 'spec' ? ' bw-morph-pane' : ' bw-desktop-only'
-                }`}
+                className="hero-enter-3 bw-float bw-holo-card"
                 style={styles.heroSpecCard}
               >
                 <div style={styles.specCoralAccentLine} />
@@ -946,8 +932,8 @@ export default function App() {
         <section id="contact" className="bw-section-pad bw-footer-safe" style={styles.contactSection}>
           <div className="bw-card reveal-bw bw-contact-card" style={styles.contactCard}>
             <div className="bw-contact-head" style={styles.contactProfileRow}>
-              <div style={styles.contactLogoBadge} className="bw-beacon bw-contact-badge">
-                <LogoVideoMark size={56} loop playbackRate={1.25} />
+              <div style={styles.contactLogoBadge} className="bw-contact-badge">
+                <LogoVideoMark size={56} loop playbackRate={1.25} borderless />
               </div>
               <div style={{ minWidth: 0 }}>
                 <span className="mono-font" style={styles.kicker}>07 / CONNECT</span>
@@ -975,7 +961,7 @@ export default function App() {
                 {copiedEmail ? <Check size={15} color="#FFFFFF" /> : <Copy size={15} />}
                 <span>{copiedEmail ? 'Email Copied' : 'Copy Email'}</span>
               </button>
-              <a href="tel:+918078923590" className="bw-btn" style={styles.ghostBtn}>
+              <a href="tel:+918078923590" className="bw-btn bw-phone-btn" style={styles.ghostBtn}>
                 <Phone size={15} />
                 <span>{PROFILE.phone}</span>
               </a>
@@ -1009,8 +995,11 @@ export default function App() {
         </section>
       </main>
 
-      {/* FLOATING MOBILE GLASS THUMB-DOCK WITH SMOOTH SLIDING BUBBLE */}
-      <nav className="bw-mobile-dock" aria-label="Mobile quick navigation">
+      {/* FLOATING MOBILE GLASS THUMB-DOCK WITH SMOOTH SLIDING BUBBLE & SCROLL AUTO-HIDE */}
+      <nav
+        className={`bw-mobile-dock${navHidden ? ' is-scrolling' : ''}`}
+        aria-label="Mobile quick navigation"
+      >
         <div className="bw-dock-track">
           <div
             aria-hidden="true"
@@ -1131,6 +1120,7 @@ const styles = {
     backdropFilter: 'blur(18px)',
     WebkitBackdropFilter: 'blur(18px)',
     borderBottom: '1px solid rgba(255, 255, 255, 0.1)',
+    transition: 'transform 300ms cubic-bezier(0.22, 1, 0.36, 1), opacity 220ms ease',
   },
   navInner: {
     maxWidth: 1160,
@@ -2103,8 +2093,8 @@ const styles = {
     padding: '26px 24px 56px',
   },
   contactCard: {
-    background: 'linear-gradient(135deg, #0C0C0E 0%, #141417 100%)',
-    border: '1px solid rgba(255, 255, 255, 0.2)',
+    background: '#050507',
+    border: '1px solid rgba(255, 255, 255, 0.16)',
     borderRadius: 24,
     padding: 30,
     display: 'grid',

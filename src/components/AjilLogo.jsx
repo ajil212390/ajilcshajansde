@@ -48,10 +48,12 @@ export function LogoVideoMark({
   size = 56,
   loop = false,
   playbackRate = 1.25,
+  onStart,
   onEnded,
   borderless = false,
 }) {
   const vidRef = useRef(null);
+  const startedRef = useRef(false);
 
   useEffect(() => {
     const v = vidRef.current;
@@ -63,14 +65,28 @@ export function LogoVideoMark({
         // Ignore if browser restricts playbackRate before ready
       }
     };
+    const notifyStart = () => {
+      if (startedRef.current) return;
+      if (v.currentTime > 0 || v.readyState >= 2) {
+        startedRef.current = true;
+        onStart?.();
+      }
+    };
+
     applySpeed();
+    if (!v.paused && v.readyState >= 2) notifyStart();
+
     v.addEventListener('loadedmetadata', applySpeed);
     v.addEventListener('play', applySpeed);
+    v.addEventListener('playing', notifyStart);
+    v.addEventListener('timeupdate', notifyStart);
     return () => {
       v.removeEventListener('loadedmetadata', applySpeed);
       v.removeEventListener('play', applySpeed);
+      v.removeEventListener('playing', notifyStart);
+      v.removeEventListener('timeupdate', notifyStart);
     };
-  }, [playbackRate]);
+  }, [playbackRate, onStart]);
 
   return (
     <div
@@ -80,15 +96,15 @@ export function LogoVideoMark({
         height: size,
         borderRadius: borderless ? 0 : Math.round(size * 0.24),
         overflow: 'hidden',
-        background: borderless ? 'transparent' : '#060709',
+        background: borderless ? 'transparent' : '#060608',
         border: borderless ? 'none' : '1px solid rgba(255, 255, 255, 0.14)',
         mixBlendMode: borderless ? 'lighten' : 'normal',
         flexShrink: 0,
         maskImage: borderless
-          ? 'radial-gradient(circle at center, black 46%, transparent 92%)'
+          ? 'radial-gradient(circle at center, black 48%, transparent 94%)'
           : undefined,
         WebkitMaskImage: borderless
-          ? 'radial-gradient(circle at center, black 46%, transparent 92%)'
+          ? 'radial-gradient(circle at center, black 48%, transparent 94%)'
           : undefined,
       }}
     >
@@ -108,7 +124,7 @@ export function LogoVideoMark({
           objectFit: 'cover',
           objectPosition: '50% 50%',
           transform: 'scale(1.06)',
-          filter: borderless ? 'contrast(1.18) brightness(0.96)' : 'contrast(1.2) brightness(0.96)',
+          filter: borderless ? 'contrast(1.24) brightness(0.94)' : 'contrast(1.22) brightness(0.95)',
           mixBlendMode: borderless ? 'normal' : 'lighten',
           display: 'block',
           pointerEvents: 'none',
@@ -133,7 +149,7 @@ export function LogoVideoMark({
 export default function AjilLogo({ size = 36, wordmarkSize = 21 }) {
   return (
     <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10, whiteSpace: 'nowrap' }}>
-      <LogoVideoMark size={size} loop playbackRate={1.25} />
+      <LogoVideoMark size={size} loop playbackRate={1.25} borderless />
       <span
         style={{
           fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",

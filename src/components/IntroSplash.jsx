@@ -2,11 +2,12 @@ import React, { useEffect, useRef, useState } from 'react';
 import { LogoVideoMark } from './AjilLogo';
 
 /**
- * Architectural opening reveal whose obsidian slate radial backdrop matches
- * the exact dark studio atmosphere of the slashing logo video, with silky eased transitions.
+ * Synchronized pure-black architectural opening reveal: both the slashing logo
+ * animation and technical headline animate together from a uniform matte-black surface.
  */
 export default function IntroSplash({ onComplete }) {
   const [phase, setPhase] = useState('enter'); // 'enter' | 'lift' | 'done'
+  const [started, setStarted] = useState(false);
   const liftedRef = useRef(false);
 
   const triggerLift = () => {
@@ -16,14 +17,17 @@ export default function IntroSplash({ onComplete }) {
     setTimeout(() => {
       setPhase('done');
       onComplete?.();
-    }, 820);
+    }, 800);
   };
 
   useEffect(() => {
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    const fallbackTimer = setTimeout(triggerLift, 3850);
+    // Safety fallback if video start event is throttled in restricted environments
+    const startGuard = setTimeout(() => setStarted(true), 450);
+    const fallbackTimer = setTimeout(triggerLift, 3900);
     return () => {
+      clearTimeout(startGuard);
       clearTimeout(fallbackTimer);
       document.body.style.overflow = prev;
     };
@@ -40,17 +44,15 @@ export default function IntroSplash({ onComplete }) {
         ...st.curtain,
         opacity: isLifting ? 0 : 1,
         transform: isLifting ? 'translateY(-100%)' : 'translateY(0%)',
-        borderBottomLeftRadius: isLifting ? 42 : 0,
-        borderBottomRightRadius: isLifting ? 42 : 0,
+        borderBottomLeftRadius: isLifting ? 40 : 0,
+        borderBottomRightRadius: isLifting ? 40 : 0,
       }}
     >
-      <div style={st.spotlight} aria-hidden="true" />
-
       <div
         style={{
           ...st.stage,
           opacity: isLifting ? 0 : undefined,
-          transform: isLifting ? 'translateY(-18px) scale(0.985)' : 'none',
+          transform: isLifting ? 'translateY(-16px) scale(0.985)' : 'none',
         }}
       >
         <div style={st.emblemShell}>
@@ -58,12 +60,16 @@ export default function IntroSplash({ onComplete }) {
             size={96}
             playbackRate={1.25}
             borderless
-            onEnded={() => setTimeout(triggerLift, 240)}
+            onStart={() => setStarted(true)}
+            onEnded={() => setTimeout(triggerLift, 220)}
           />
         </div>
 
         <div style={st.textMask}>
-          <div className="intro-name-slide" style={st.techHeadline}>
+          <div
+            className={started ? 'intro-name-slide' : undefined}
+            style={{ ...st.techHeadline, opacity: started ? undefined : 0 }}
+          >
             <span>BUILD</span>
             <span style={st.coralSep}>/</span>
             <span>SCALE</span>
@@ -72,9 +78,15 @@ export default function IntroSplash({ onComplete }) {
           </div>
         </div>
 
-        <div className="intro-line-draw" style={st.coralLine} />
+        <div
+          className={started ? 'intro-line-draw' : undefined}
+          style={{ ...st.coralLine, opacity: started ? undefined : 0 }}
+        />
 
-        <div className="mono-font intro-role-fade" style={st.roleLine}>
+        <div
+          className={`mono-font${started ? ' intro-role-fade' : ''}`}
+          style={{ ...st.roleLine, opacity: started ? undefined : 0 }}
+        >
           API · MOBILE · WEB ARCHITECTURE
         </div>
       </div>
@@ -87,25 +99,13 @@ const st = {
     position: 'fixed',
     inset: 0,
     zIndex: 999,
-    background:
-      'radial-gradient(circle at 50% 45%, #121418 0%, #090A0D 46%, #050507 100%)',
+    background: '#050507',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
     transition:
-      'transform 820ms cubic-bezier(0.22, 1, 0.36, 1), opacity 680ms cubic-bezier(0.22, 1, 0.36, 1), border-radius 600ms ease',
-    boxShadow: '0 24px 80px rgba(0, 0, 0, 0.95)',
+      'transform 800ms cubic-bezier(0.22, 1, 0.36, 1), opacity 660ms cubic-bezier(0.22, 1, 0.36, 1), border-radius 580ms ease',
     overflow: 'hidden',
-  },
-  spotlight: {
-    position: 'absolute',
-    width: 520,
-    height: 520,
-    borderRadius: '50%',
-    background:
-      'radial-gradient(circle, rgba(255, 255, 255, 0.045) 0%, rgba(255, 77, 90, 0.035) 38%, transparent 72%)',
-    filter: 'blur(48px)',
-    pointerEvents: 'none',
   },
   stage: {
     display: 'grid',
@@ -114,7 +114,7 @@ const st = {
     gap: 14,
     padding: '0 24px',
     transition:
-      'opacity 520ms cubic-bezier(0.22, 1, 0.36, 1), transform 580ms cubic-bezier(0.22, 1, 0.36, 1)',
+      'opacity 500ms cubic-bezier(0.22, 1, 0.36, 1), transform 560ms cubic-bezier(0.22, 1, 0.36, 1)',
   },
   emblemShell: {
     position: 'relative',
