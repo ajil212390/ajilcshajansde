@@ -259,7 +259,7 @@ a {
 }
 
 .ajil-logo-jil.is-ready {
-  animation: logoJilEmerge 760ms cubic-bezier(0.16, 1, 0.3, 1) 280ms both;
+  animation: logoJilEmerge 960ms cubic-bezier(0.16, 1, 0.3, 1) 280ms both;
 }
 
 .hero-bg-kenburns {
@@ -1110,6 +1110,10 @@ a {
   }
   .bw-nav-cta-short {
     display: inline !important;
+  }
+  .ajil-logo-jil {
+    font-size: 13px !important;
+    letter-spacing: 0.015em !important;
   }
 }
 

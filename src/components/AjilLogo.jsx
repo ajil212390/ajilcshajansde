@@ -183,13 +183,13 @@ export function LogoVideoMark({
 }
 
 /**
- * Navbar wordmark pairing the faceted "A" emblem seamlessly with "JIL" -> "AJIL".
- * On initial reveal (`ready`), "JIL" slides out smoothly from behind the "A" emblem.
+ * Navbar wordmark pairing the faceted "A" emblem seamlessly with "JIL C SHAJAN" -> "AJIL C SHAJAN".
+ * On initial reveal (`ready`), "JIL C SHAJAN" slides out smoothly from behind the "A" emblem.
  */
 export default function AjilLogo({ size = 21, ready = true }) {
   return (
     <div
-      aria-label="AJIL"
+      aria-label="AJIL C SHAJAN"
       style={{
         display: 'inline-flex',
         alignItems: 'center',
@@ -206,13 +206,13 @@ export default function AjilLogo({ size = 21, ready = true }) {
           style={{
             fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
             fontWeight: 800,
-            fontSize: Math.round(size * 1.24),
-            lineHeight: 0.85,
+            fontSize: Math.round(size * 0.96),
+            lineHeight: 0.9,
             letterSpacing: '0.03em',
             color: '#FFFFFF',
           }}
         >
-          JIL
+          JIL C SHAJAN
         </span>
       </span>
     </div>
