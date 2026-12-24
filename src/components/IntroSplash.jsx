@@ -2,59 +2,28 @@ import React, { useEffect, useRef, useState } from 'react';
 import { LogoVideoMark } from './AjilLogo';
 
 /**
- * Pure minimal architectural opening screen:
- * Plays only the centered slashing logo animation on pure black, then
- * smoothly FLIP-glides it into the navbar logo slot.
+ * Clean camera-push architectural opening screen:
+ * Plays the centered slashing logo animation on pure black (#050507), then
+ * dissolves cleanly with a subtle forward zoom reveal into the website.
  */
-export default function IntroSplash({ targetRef, onDocked, onComplete }) {
-  const [phase, setPhase] = useState('enter'); // 'enter' | 'docking' | 'done'
-  const [flyTransform, setFlyTransform] = useState('translate3d(0px, 0px, 0) scale(1)');
-  const [flyOpacity, setFlyOpacity] = useState(1);
-  const logoWrapRef = useRef(null);
-  const triggeredRef = useRef(false);
+export default function IntroSplash({ onComplete }) {
+  const [phase, setPhase] = useState('enter'); // 'enter' | 'reveal' | 'done'
+  const revealedRef = useRef(false);
 
-  const triggerDock = () => {
-    if (triggeredRef.current) return;
-    triggeredRef.current = true;
-
-    const fromEl = logoWrapRef.current;
-    const toEl = targetRef?.current;
-
-    if (fromEl && toEl) {
-      const from = fromEl.getBoundingClientRect();
-      const to = toEl.getBoundingClientRect();
-      if (from.width > 0 && to.width > 0) {
-        const dx = to.left + to.width / 2 - (from.left + from.width / 2);
-        const dy = to.top + to.height / 2 - (from.top + from.height / 2);
-        const scale = to.width / (from.width * 0.86);
-        setFlyTransform(`translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`);
-      } else {
-        setFlyTransform('translate3d(0px, -160px, 0) scale(0.36)');
-        setFlyOpacity(0);
-      }
-    } else {
-      setFlyTransform('translate3d(0px, -160px, 0) scale(0.36)');
-      setFlyOpacity(0);
-    }
-
-    setPhase('docking');
-    setTimeout(() => {
-      onDocked?.();
-    }, 440);
-    setTimeout(() => {
-      setFlyOpacity(0);
-    }, 500);
+  const triggerReveal = () => {
+    if (revealedRef.current) return;
+    revealedRef.current = true;
+    setPhase('reveal');
     setTimeout(() => {
       setPhase('done');
       onComplete?.();
-    }, 640);
+    }, 560);
   };
 
   useEffect(() => {
-    window.scrollTo?.(0, 0);
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    const fallbackTimer = setTimeout(triggerDock, 3550);
+    const fallbackTimer = setTimeout(triggerReveal, 3200);
     return () => {
       clearTimeout(fallbackTimer);
       document.body.style.overflow = prev;
@@ -63,74 +32,69 @@ export default function IntroSplash({ targetRef, onDocked, onComplete }) {
 
   if (phase === 'done') return null;
 
-  const isDocking = phase === 'docking';
+  const isRevealing = phase === 'reveal';
 
   return (
     <div
-      aria-label="Portfolio opening animation"
+      aria-label="Portfolio opening screen"
       style={{
-        ...st.root,
-        pointerEvents: isDocking ? 'none' : 'auto',
+        ...st.overlay,
+        opacity: isRevealing ? 0 : 1,
+        transform: isRevealing ? 'scale(1.06)' : 'scale(1)',
+        pointerEvents: isRevealing ? 'none' : 'auto',
       }}
     >
+      <div style={st.emblemWrap}>
+        <LogoVideoMark
+          size={136}
+          playbackRate={1.35}
+          borderless
+          onEnded={() => setTimeout(triggerReveal, 140)}
+        />
+      </div>
+
+      {/* Subtle bottom coral hairline sweep during final reveal */}
       <div
         aria-hidden="true"
         style={{
-          ...st.curtain,
-          opacity: isDocking ? 0 : 1,
+          ...st.revealBeam,
+          transform: isRevealing ? 'scaleX(1)' : 'scaleX(0)',
+          opacity: isRevealing ? 0.9 : 0,
         }}
       />
-
-      <div style={st.stageLayer} aria-hidden={isDocking}>
-        <div
-          ref={logoWrapRef}
-          style={{
-            ...st.flyLogoWrap,
-            transform: flyTransform,
-            opacity: flyOpacity,
-          }}
-        >
-          <LogoVideoMark
-            size={128}
-            playbackRate={1.3}
-            borderless
-            onEnded={() => setTimeout(triggerDock, 120)}
-          />
-        </div>
-      </div>
     </div>
   );
 }
 
 const st = {
-  root: {
+  overlay: {
     position: 'fixed',
     inset: 0,
     zIndex: 998,
-  },
-  curtain: {
-    position: 'absolute',
-    inset: 0,
     background: '#050507',
-    transition: 'opacity 520ms cubic-bezier(0.22, 1, 0.36, 1)',
-  },
-  stageLayer: {
-    position: 'relative',
-    width: '100%',
-    height: '100%',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  flyLogoWrap: {
-    width: 128,
-    height: 128,
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
-    transformOrigin: 'center center',
-    willChange: 'transform, opacity',
+    willChange: 'opacity, transform',
     transition:
-      'transform 580ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms ease',
+      'opacity 540ms cubic-bezier(0.22, 1, 0.36, 1), transform 560ms cubic-bezier(0.22, 1, 0.36, 1)',
+  },
+  emblemWrap: {
+    width: 136,
+    height: 136,
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  revealBeam: {
+    position: 'absolute',
+    left: 0,
+    right: 0,
+    bottom: 0,
+    height: 2,
+    background: 'linear-gradient(90deg, transparent 0%, #FF4D5A 50%, transparent 100%)',
+    transformOrigin: 'center center',
+    transition: 'transform 420ms cubic-bezier(0.22, 1, 0.36, 1), opacity 360ms ease',
+    pointerEvents: 'none',
   },
 };
