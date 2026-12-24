@@ -217,22 +217,22 @@ export default function IntroSplash({ onComplete }) {
                 strokeOpacity="0.24"
                 strokeWidth="1.5"
               />
-              {/* Animated SVG Stroke Draw for the Architectural A */}
-              <path
-                className="intro-stroke-trace"
-                d="M28.6 14.5H35.4L49.2 48.5H41.9L32 23.4L22.1 48.5H14.8L28.6 14.5Z"
-                stroke="#FFFFFF"
-                strokeWidth="1.4"
-                fill="none"
-              />
-              <path
-                className="intro-fill-reveal"
-                d="M28.6 14.5H35.4L49.2 48.5H41.9L32 23.4L22.1 48.5H14.8L28.6 14.5Z"
-                fill="#FFFFFF"
-              />
+              {/* Animated SVG Stroke Draw for the Faceted Luxury A Monogram */}
+              <g className="intro-stroke-trace" stroke="#FFFFFF" strokeWidth="1.25" fill="none">
+                <path d="M28.4 15H35.4L26.8 35.6L13.2 46.8L28.4 15Z" />
+                <path d="M25.4 38.4L21.8 48H14.2L25.4 38.4Z" />
+                <path d="M36.8 16.2L45.4 34.4L37.8 37.4L33.2 26.8L36.8 16.2Z" />
+                <path d="M39.8 40.4L46.8 36.8L51 48H44L39.8 40.4Z" />
+              </g>
+              <g className="intro-fill-reveal" fill="#FFFFFF">
+                <path d="M28.4 15H35.4L26.8 35.6L13.2 46.8L28.4 15Z" />
+                <path d="M25.4 38.4L21.8 48H14.2L25.4 38.4Z" />
+                <path d="M36.8 16.2L45.4 34.4L37.8 37.4L33.2 26.8L36.8 16.2Z" />
+                <path d="M39.8 40.4L46.8 36.8L51 48H44L39.8 40.4Z" />
+              </g>
               <path
                 className="intro-coral-slash"
-                d="M26.8 39.2L36.8 34.4L38.0 38.6L28.0 43.4L26.8 39.2Z"
+                d="M23.4 48L27.8 37.8L45.8 35L23.4 48Z"
                 fill="#FF4D5A"
               />
             </svg>

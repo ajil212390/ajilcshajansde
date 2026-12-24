@@ -50,8 +50,32 @@ export default function App() {
   const [introKey, setIntroKey] = useState(0);
   const [showIntro, setShowIntro] = useState(true);
   const [navBubble, setNavBubble] = useState({ left: 0, width: 0, visible: false });
+  const [mobileHeroTab, setMobileHeroTab] = useState('overview');
+  const [mobileProjTab, setMobileProjTab] = useState({
+    'product-finder': 'about',
+    'van-sales': 'about',
+  });
+  const [aiDeckIdx, setAiDeckIdx] = useState(0);
+  const [skillsDeckIdx, setSkillsDeckIdx] = useState(0);
   const navRefs = useRef({});
+  const aiDeckRef = useRef(null);
+  const skillsDeckRef = useRef(null);
   const navLockUntilRef = useRef(0);
+
+  const syncDeckIdx = (el, setter, count) => {
+    if (!el || !el.firstElementChild) return;
+    const cardW = el.firstElementChild.getBoundingClientRect().width + 14;
+    if (cardW <= 0) return;
+    const idx = Math.max(0, Math.min(count - 1, Math.round(el.scrollLeft / cardW)));
+    setter(idx);
+  };
+
+  const scrollDeckTo = (ref, idx) => {
+    const el = ref.current;
+    if (!el || !el.firstElementChild) return;
+    const cardW = el.firstElementChild.getBoundingClientRect().width + 14;
+    el.scrollTo({ left: idx * cardW, behavior: 'smooth' });
+  };
 
   // Cursor radial spotlight tracking
   useEffect(() => {
@@ -294,6 +318,8 @@ export default function App() {
             />
             <div style={styles.heroBgScrimH} />
             <div style={styles.heroBgScrimV} />
+            <div className="bw-aurora-orb" style={styles.auroraCoral} />
+            <div className="bw-aurora-orb" style={styles.auroraWhite} />
           </div>
 
           <div className="bw-hero-pad" style={styles.heroContainer}>
@@ -323,51 +349,90 @@ export default function App() {
                   </h1>
                 </div>
 
-                <p className="hero-enter-3" style={styles.heroCopy}>
-                  {PROFILE.summary}
-                </p>
-
-                <div className="hero-enter-4 bw-hero-ctas" style={styles.heroCtas}>
-                  <a href="#projects" className="bw-btn" style={styles.whiteBtn}>
-                    <span>Explore Mobile Projects</span>
-                    <ArrowDownRight size={16} />
-                  </a>
-                  <a
-                    href={PROFILE.githubUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="bw-btn"
-                    style={styles.ghostBtn}
+                {/* Mobile Interactive Hero Switcher (Overview vs Live System Spec) */}
+                <div className="bw-mobile-only bw-seg-bar hero-enter-3" style={{ gridTemplateColumns: '1fr 1fr' }}>
+                  <span
+                    aria-hidden="true"
+                    className="bw-seg-indicator"
+                    style={{
+                      width: 'calc(50% - 4px)',
+                      transform: `translateX(${mobileHeroTab === 'spec' ? '100%' : '0%'})`,
+                    }}
+                  />
+                  <button
+                    type="button"
+                    onClick={() => setMobileHeroTab('overview')}
+                    className={`bw-seg-btn${mobileHeroTab === 'overview' ? ' is-active' : ''}`}
                   >
-                    <Github size={15} />
-                    <span>GitHub</span>
-                    <ArrowUpRight size={14} />
-                  </a>
-                  <a
-                    href={PROFILE.linkedinUrl}
-                    target="_blank"
-                    rel="noreferrer"
-                    className="bw-btn linkedin-btn"
-                    style={styles.linkedinBtn}
+                    Overview &amp; Links
+                  </button>
+                  <button
+                    type="button"
+                    onClick={() => setMobileHeroTab('spec')}
+                    className={`bw-seg-btn${mobileHeroTab === 'spec' ? ' is-active' : ''}`}
                   >
-                    <Linkedin size={15} color="#FFFFFF" />
-                    <span>LinkedIn</span>
-                    <ArrowUpRight size={14} />
-                  </a>
+                    System Profile
+                  </button>
                 </div>
 
-                <div className="hero-enter-4 bw-hero-metrics" style={styles.metricsBar}>
-                  {PROFILE.metrics.map((m) => (
-                    <div key={m.label} style={styles.metricCell}>
-                      <span className="mono-font" style={styles.metricLbl}>{m.label}</span>
-                      <strong style={styles.metricVal}>{m.value}</strong>
-                    </div>
-                  ))}
+                {/* Desktop View + Mobile Overview Mode */}
+                <div
+                  key={`hero-${mobileHeroTab}`}
+                  className={mobileHeroTab === 'overview' ? 'bw-morph-pane' : 'bw-desktop-only'}
+                  style={{ display: 'grid', gap: 16 }}
+                >
+                  <p className="hero-enter-3" style={styles.heroCopy}>
+                    {PROFILE.summary}
+                  </p>
+
+                  <div className="hero-enter-4 bw-hero-ctas" style={styles.heroCtas}>
+                    <a href="#projects" className="bw-btn" style={styles.whiteBtn}>
+                      <span>Explore Mobile Projects</span>
+                      <ArrowDownRight size={16} />
+                    </a>
+                    <a
+                      href={PROFILE.githubUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="bw-btn"
+                      style={styles.ghostBtn}
+                    >
+                      <Github size={15} />
+                      <span>GitHub</span>
+                      <ArrowUpRight size={14} />
+                    </a>
+                    <a
+                      href={PROFILE.linkedinUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="bw-btn linkedin-btn"
+                      style={styles.linkedinBtn}
+                    >
+                      <Linkedin size={15} color="#FFFFFF" />
+                      <span>LinkedIn</span>
+                      <ArrowUpRight size={14} />
+                    </a>
+                  </div>
+
+                  <div className="hero-enter-4 bw-hero-metrics" style={styles.metricsBar}>
+                    {PROFILE.metrics.map((m) => (
+                      <div key={m.label} style={styles.metricCell}>
+                        <span className="mono-font" style={styles.metricLbl}>{m.label}</span>
+                        <strong style={styles.metricVal}>{m.value}</strong>
+                      </div>
+                    ))}
+                  </div>
                 </div>
               </div>
 
-              {/* Right: Minimalist Glass Spec Index Over Background */}
-              <aside className="hero-enter-3 bw-float" style={styles.heroSpecCard}>
+              {/* Right: Glass Spec Index (Desktop always visible; Mobile shown inside System Profile tab) */}
+              <aside
+                key={`spec-${mobileHeroTab}`}
+                className={`hero-enter-3 bw-float bw-holo-card${
+                  mobileHeroTab === 'spec' ? ' bw-morph-pane' : ' bw-desktop-only'
+                }`}
+                style={styles.heroSpecCard}
+              >
                 <div style={styles.specCoralAccentLine} />
                 <div style={styles.specTop}>
                   <div style={styles.specTitleGroup}>
@@ -435,10 +500,12 @@ export default function App() {
             {FLAGSHIP_MOBILE_PROJECTS.map((proj, idx) => {
               const isExpanded = expandedProject === proj.id;
               const reverse = idx % 2 === 1;
+              const activeMobTab = mobileProjTab[proj.id] || 'about';
+              const tabIdx = activeMobTab === 'about' ? 0 : activeMobTab === 'arch' ? 1 : 2;
               return (
                 <article
                   key={proj.id}
-                  className="bw-card reveal-bw bw-split-row bw-proj-card-mobile"
+                  className="bw-card bw-holo-card reveal-bw bw-split-row bw-proj-card-mobile"
                   style={{
                     ...styles.editorialProjCard,
                     transitionDelay: `${idx * 90}ms`,
@@ -480,48 +547,131 @@ export default function App() {
                     <span className="mono-font" style={styles.projBadge}>{proj.badge}</span>
                     <h3 style={styles.projTitle}>{proj.title}</h3>
                     <div style={styles.projSubtitle}>{proj.subtitle}</div>
-                    <p style={styles.projBody}>{proj.description}</p>
 
-                    <div style={styles.techStrip}>
-                      {proj.tech.map((t) => (
-                        <span key={t} className="mono-font" style={styles.techTag}>
-                          {t}
-                        </span>
+                    {/* Mobile Segmented Tab Switcher (About / Architecture / Stack) */}
+                    <div className="bw-mobile-only bw-seg-bar" style={{ gridTemplateColumns: 'repeat(3, 1fr)', marginTop: 4 }}>
+                      <span
+                        aria-hidden="true"
+                        className="bw-seg-indicator"
+                        style={{
+                          width: 'calc(33.333% - 2.66px)',
+                          transform: `translateX(${tabIdx * 100}%)`,
+                        }}
+                      />
+                      {[
+                        ['about', 'Overview'],
+                        ['arch', 'Highlights'],
+                        ['stack', 'Stack'],
+                      ].map(([tKey, tLbl]) => (
+                        <button
+                          key={tKey}
+                          type="button"
+                          onClick={() =>
+                            setMobileProjTab((prev) => ({ ...prev, [proj.id]: tKey }))
+                          }
+                          className={`bw-seg-btn${activeMobTab === tKey ? ' is-active' : ''}`}
+                        >
+                          {tLbl}
+                        </button>
                       ))}
                     </div>
 
-                    {isExpanded && (
-                      <ul style={styles.highlightsList}>
-                        {proj.highlights.map((h) => (
-                          <li key={h} style={styles.highlightItem}>
-                            {h}
-                          </li>
+                    {/* Mobile Interactive Tab Body */}
+                    <div className="bw-mobile-only" style={{ display: 'grid', gap: 10 }}>
+                      {activeMobTab === 'about' && (
+                        <div key="about" className="bw-morph-pane" style={{ display: 'grid', gap: 12 }}>
+                          <p style={styles.projBody}>{proj.description}</p>
+                          <div style={styles.projBtns}>
+                            <a
+                              href={proj.githubUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              aria-label={`Open ${proj.title} GitHub repository`}
+                              title={proj.githubUrl}
+                              className="bw-btn"
+                              style={styles.whiteBtnSm}
+                            >
+                              <Github size={15} />
+                              <ExternalLink size={13} />
+                            </a>
+                            <button
+                              type="button"
+                              onClick={() => setLightboxProject(proj)}
+                              style={styles.expandBtn}
+                            >
+                              <Maximize2 size={13} color="#FF4D5A" />
+                              <span>Zoom Screens</span>
+                            </button>
+                          </div>
+                        </div>
+                      )}
+
+                      {activeMobTab === 'arch' && (
+                        <ul key="arch" className="bw-morph-pane" style={styles.highlightsList}>
+                          {proj.highlights.map((h) => (
+                            <li key={h} style={styles.highlightItem}>
+                              {h}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
+
+                      {activeMobTab === 'stack' && (
+                        <div key="stack" className="bw-morph-pane" style={styles.techStrip}>
+                          {proj.tech.map((t) => (
+                            <span key={t} className="mono-font" style={styles.techTag}>
+                              {t}
+                            </span>
+                          ))}
+                        </div>
+                      )}
+                    </div>
+
+                    {/* Desktop Full Editorial Layout */}
+                    <div className="bw-desktop-only" style={{ display: 'grid', gap: 10 }}>
+                      <p style={styles.projBody}>{proj.description}</p>
+
+                      <div style={styles.techStrip}>
+                        {proj.tech.map((t) => (
+                          <span key={t} className="mono-font" style={styles.techTag}>
+                            {t}
+                          </span>
                         ))}
-                      </ul>
-                    )}
+                      </div>
 
-                    <div style={styles.projBtns}>
-                      <a
-                        href={proj.githubUrl}
-                        target="_blank"
-                        rel="noreferrer"
-                        aria-label={`Open ${proj.title} GitHub repository`}
-                        title={proj.githubUrl}
-                        className="bw-btn"
-                        style={styles.whiteBtnSm}
-                      >
-                        <Github size={15} />
-                        <ExternalLink size={13} />
-                      </a>
+                      {isExpanded && (
+                        <ul style={styles.highlightsList}>
+                          {proj.highlights.map((h) => (
+                            <li key={h} style={styles.highlightItem}>
+                              {h}
+                            </li>
+                          ))}
+                        </ul>
+                      )}
 
-                      <button
-                        type="button"
-                        onClick={() => setExpandedProject(isExpanded ? null : proj.id)}
-                        style={styles.expandBtn}
-                      >
-                        {isExpanded ? <Minus size={14} /> : <Plus size={14} />}
-                        <span>{isExpanded ? 'Hide Details' : 'Architecture Highlights'}</span>
-                      </button>
+                      <div style={styles.projBtns}>
+                        <a
+                          href={proj.githubUrl}
+                          target="_blank"
+                          rel="noreferrer"
+                          aria-label={`Open ${proj.title} GitHub repository`}
+                          title={proj.githubUrl}
+                          className="bw-btn"
+                          style={styles.whiteBtnSm}
+                        >
+                          <Github size={15} />
+                          <ExternalLink size={13} />
+                        </a>
+
+                        <button
+                          type="button"
+                          onClick={() => setExpandedProject(isExpanded ? null : proj.id)}
+                          style={styles.expandBtn}
+                        >
+                          {isExpanded ? <Minus size={14} /> : <Plus size={14} />}
+                          <span>{isExpanded ? 'Hide Details' : 'Architecture Highlights'}</span>
+                        </button>
+                      </div>
                     </div>
                   </div>
                 </article>
@@ -589,7 +739,12 @@ export default function App() {
             </span>
           </div>
 
-          <div className="bw-two-col mobile-snap-deck" style={styles.twoCol}>
+          <div
+            ref={aiDeckRef}
+            onScroll={() => syncDeckIdx(aiDeckRef.current, setAiDeckIdx, SELECTED_PROJECTS.length)}
+            className="bw-two-col mobile-snap-deck"
+            style={styles.twoCol}
+          >
             {SELECTED_PROJECTS.map((item, idx) => (
               <div
                 key={item.title}
@@ -615,6 +770,17 @@ export default function App() {
               </div>
             ))}
           </div>
+          <div className="bw-mobile-only bw-carousel-dots" aria-hidden="true">
+            {SELECTED_PROJECTS.map((item, i) => (
+              <button
+                key={item.title}
+                type="button"
+                onClick={() => scrollDeckTo(aiDeckRef, i)}
+                className={`bw-carousel-dot${aiDeckIdx === i ? ' is-active' : ''}`}
+                style={{ border: 'none', padding: 0, cursor: 'pointer' }}
+              />
+            ))}
+          </div>
         </section>
 
         {/* TECHNICAL SKILLS */}
@@ -630,7 +796,12 @@ export default function App() {
             </span>
           </div>
 
-          <div className="bw-skills-grid mobile-snap-deck" style={styles.skillsGrid}>
+          <div
+            ref={skillsDeckRef}
+            onScroll={() => syncDeckIdx(skillsDeckRef.current, setSkillsDeckIdx, SKILLS.length)}
+            className="bw-skills-grid mobile-snap-deck"
+            style={styles.skillsGrid}
+          >
             {SKILLS.map((grp, idx) => (
               <div
                 key={grp.group}
@@ -652,6 +823,17 @@ export default function App() {
                   ))}
                 </div>
               </div>
+            ))}
+          </div>
+          <div className="bw-mobile-only bw-carousel-dots" aria-hidden="true">
+            {SKILLS.map((grp, i) => (
+              <button
+                key={grp.group}
+                type="button"
+                onClick={() => scrollDeckTo(skillsDeckRef, i)}
+                className={`bw-carousel-dot${skillsDeckIdx === i ? ' is-active' : ''}`}
+                style={{ border: 'none', padding: 0, cursor: 'pointer' }}
+              />
             ))}
           </div>
         </section>
@@ -1073,6 +1255,28 @@ const styles = {
     position: 'absolute',
     inset: 0,
     background: 'linear-gradient(180deg, rgba(6,6,6,0.35) 0%, transparent 35%, #060606 100%)',
+  },
+  auroraCoral: {
+    position: 'absolute',
+    top: '-18%',
+    right: '-8%',
+    width: 340,
+    height: 340,
+    borderRadius: '50%',
+    background: 'radial-gradient(circle, rgba(255, 77, 90, 0.14) 0%, transparent 70%)',
+    filter: 'blur(42px)',
+    pointerEvents: 'none',
+  },
+  auroraWhite: {
+    position: 'absolute',
+    bottom: '-22%',
+    left: '-10%',
+    width: 360,
+    height: 360,
+    borderRadius: '50%',
+    background: 'radial-gradient(circle, rgba(255, 255, 255, 0.08) 0%, transparent 72%)',
+    filter: 'blur(48px)',
+    pointerEvents: 'none',
   },
   heroContainer: {
     position: 'relative',
