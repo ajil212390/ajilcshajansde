@@ -150,24 +150,26 @@ export function LogoVideoMark({
 }
 
 export default function AjilLogo({
-  size = 36,
-  wordmarkSize = 21,
+  size = 34,
+  wordmarkSize = 23,
   markRef,
   hideMark = false,
-  paused = false,
+  revealWord = true,
 }) {
   return (
-    <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10, whiteSpace: 'nowrap' }}>
+    <div style={{ display: 'inline-flex', alignItems: 'center', gap: 0, whiteSpace: 'nowrap' }}>
       <div
         ref={markRef}
         style={{
           opacity: hideMark ? 0 : 1,
-          transition: 'opacity 160ms ease',
+          transition: 'opacity 180ms ease',
           display: 'inline-flex',
           flexShrink: 0,
+          position: 'relative',
+          zIndex: 2,
         }}
       >
-        <LogoVideoMark size={size} loop playbackRate={1.25} borderless paused={paused} />
+        <AjilMark size={size} />
       </div>
       <span
         style={{
@@ -175,13 +177,20 @@ export default function AjilLogo({
           fontWeight: 800,
           fontSize: wordmarkSize,
           lineHeight: 1,
-          letterSpacing: '-0.04em',
+          letterSpacing: '-0.03em',
           color: '#FFFFFF',
           display: 'inline-flex',
           alignItems: 'center',
+          position: 'relative',
+          zIndex: 1,
+          marginLeft: -4,
+          opacity: revealWord ? 1 : 0,
+          transform: revealWord ? 'translate3d(0, 1.5px, 0)' : 'translate3d(-14px, 1.5px, 0)',
+          transition:
+            'opacity 460ms cubic-bezier(0.22, 1, 0.36, 1) 80ms, transform 540ms cubic-bezier(0.22, 1, 0.36, 1) 40ms',
         }}
       >
-        Ajil
+        jil
       </span>
     </div>
   );

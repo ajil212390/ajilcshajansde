@@ -2,9 +2,10 @@ import React, { useEffect, useRef, useState } from 'react';
 import { LogoVideoMark } from './AjilLogo';
 
 /**
- * Pure minimal architectural opening screen:
- * Plays only the centered slashing logo animation on pure black, then
- * smoothly FLIP-glides it into the navbar logo slot.
+ * Minimal architectural opening screen:
+ * - Centered slashing logo video + red-and-white gradient progress bar (no % text)
+ * - Synced progress duration matching video playback
+ * - Smooth GPU FLIP glide docking the A emblem into the header navbar slot
  */
 export default function IntroSplash({ targetRef, onDocked, onComplete }) {
   const [phase, setPhase] = useState('enter'); // 'enter' | 'docking' | 'done'
@@ -29,11 +30,11 @@ export default function IntroSplash({ targetRef, onDocked, onComplete }) {
         const scale = to.width / (from.width * 0.86);
         setFlyTransform(`translate3d(${dx.toFixed(1)}px, ${dy.toFixed(1)}px, 0) scale(${scale.toFixed(4)})`);
       } else {
-        setFlyTransform('translate3d(0px, -160px, 0) scale(0.36)');
+        setFlyTransform('translate3d(0px, -160px, 0) scale(0.34)');
         setFlyOpacity(0);
       }
     } else {
-      setFlyTransform('translate3d(0px, -160px, 0) scale(0.36)');
+      setFlyTransform('translate3d(0px, -160px, 0) scale(0.34)');
       setFlyOpacity(0);
     }
 
@@ -54,7 +55,7 @@ export default function IntroSplash({ targetRef, onDocked, onComplete }) {
     window.scrollTo?.(0, 0);
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    const fallbackTimer = setTimeout(triggerDock, 3550);
+    const fallbackTimer = setTimeout(triggerDock, 3350);
     return () => {
       clearTimeout(fallbackTimer);
       document.body.style.overflow = prev;
@@ -97,6 +98,19 @@ export default function IntroSplash({ targetRef, onDocked, onComplete }) {
             onEnded={() => setTimeout(triggerDock, 120)}
           />
         </div>
+
+        {/* Clean Red & White Gradient Progress Bar (no percentage text) */}
+        <div
+          style={{
+            ...st.barWrap,
+            opacity: isDocking ? 0 : 1,
+            transform: isDocking ? 'translate3d(0, 6px, 0)' : 'translate3d(0, 0, 0)',
+          }}
+        >
+          <div style={st.barTrack}>
+            <div className="intro-progress-fill" style={st.barFill} />
+          </div>
+        </div>
       </div>
     </div>
   );
@@ -118,9 +132,10 @@ const st = {
     position: 'relative',
     width: '100%',
     height: '100%',
-    display: 'flex',
-    alignItems: 'center',
-    justifyContent: 'center',
+    display: 'grid',
+    placeContent: 'center',
+    justifyItems: 'center',
+    gap: 18,
   },
   flyLogoWrap: {
     width: 128,
@@ -132,5 +147,23 @@ const st = {
     willChange: 'transform, opacity',
     transition:
       'transform 580ms cubic-bezier(0.22, 1, 0.36, 1), opacity 160ms ease',
+  },
+  barWrap: {
+    width: 156,
+    transition: 'opacity 260ms ease, transform 260ms ease',
+  },
+  barTrack: {
+    width: '100%',
+    height: 2.5,
+    borderRadius: 999,
+    background: 'rgba(255, 255, 255, 0.1)',
+    overflow: 'hidden',
+  },
+  barFill: {
+    width: '100%',
+    height: '100%',
+    borderRadius: 999,
+    background: 'linear-gradient(90deg, #FF4D5A 0%, #FFFFFF 100%)',
+    transformOrigin: 'left center',
   },
 };
