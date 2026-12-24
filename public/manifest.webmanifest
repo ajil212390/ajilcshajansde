@@ -1,0 +1,32 @@
+{
+  "name": "Ajil C Shajan — Software Engineer",
+  "short_name": "Ajil",
+  "description": "Personal software engineering portfolio of Ajil C Shajan — Full-Stack & Mobile Developer (Flutter, React, Django REST).",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#060606",
+  "theme_color": "#060606",
+  "categories": ["portfolio", "productivity", "developer"],
+  "icons": [
+    {
+      "src": "/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
