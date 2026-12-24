@@ -48,7 +48,9 @@ export default function App() {
   const [activeSection, setActiveSection] = useState('top');
   const [lightboxProject, setLightboxProject] = useState(null);
   const [introKey, setIntroKey] = useState(0);
-  const [showIntro, setShowIntro] = useState(true);
+  const [showIntro, setShowIntro] = useState(
+    () => typeof window === 'undefined' || new URLSearchParams(window.location.search).get('nointro') !== '1'
+  );
   const [navBubble, setNavBubble] = useState({ left: 0, width: 0, visible: false });
   const [mobileHeroTab, setMobileHeroTab] = useState('overview');
   const [mobileProjTab, setMobileProjTab] = useState({
@@ -56,10 +58,9 @@ export default function App() {
     'van-sales': 'about',
   });
   const [aiDeckIdx, setAiDeckIdx] = useState(0);
-  const [skillsDeckIdx, setSkillsDeckIdx] = useState(0);
+  const [mobileSkillIdx, setMobileSkillIdx] = useState(0);
   const navRefs = useRef({});
   const aiDeckRef = useRef(null);
-  const skillsDeckRef = useRef(null);
   const navLockUntilRef = useRef(0);
 
   const syncDeckIdx = (el, setter, count) => {
@@ -515,6 +516,7 @@ export default function App() {
                   <button
                     type="button"
                     onClick={() => setLightboxProject(proj)}
+                    className="bw-media-col"
                     style={{
                       ...styles.editorialMediaCol,
                       ...styles.mediaBtnReset,
@@ -539,6 +541,7 @@ export default function App() {
 
                   {/* Narrative Column */}
                   <div
+                    className="bw-info-col"
                     style={{
                       ...styles.editorialInfoCol,
                       order: reverse ? 1 : 2,
@@ -790,18 +793,51 @@ export default function App() {
               <span style={styles.coralRule} />
               <span className="mono-font" style={styles.kicker}>04 / CAPABILITIES</span>
             </div>
-            <h2 style={styles.sectionHeading}>Technical & Product Stack</h2>
-            <span className="mono-font bw-swipe-hint">
-              SWIPE STACK <span className="bw-swipe-arrow">→</span>
-            </span>
+            <h2 style={styles.sectionHeading}>Technical &amp; Product Stack</h2>
           </div>
 
-          <div
-            ref={skillsDeckRef}
-            onScroll={() => syncDeckIdx(skillsDeckRef.current, setSkillsDeckIdx, SKILLS.length)}
-            className="bw-skills-grid mobile-snap-deck"
-            style={styles.skillsGrid}
-          >
+          {/* Mobile: Clean Interactive Category Selector + 2-Column Structured Bento Grid */}
+          <div className="bw-mobile-only" style={{ display: 'grid', gap: 12 }}>
+            <div className="bw-seg-bar" style={{ gridTemplateColumns: 'repeat(4, 1fr)' }}>
+              <span
+                aria-hidden="true"
+                className="bw-seg-indicator"
+                style={{
+                  width: 'calc(25% - 2px)',
+                  transform: `translateX(${mobileSkillIdx * 100}%)`,
+                }}
+              />
+              {['Code', 'Backend', 'Mobile', 'AI & DB'].map((shortLbl, idx) => (
+                <button
+                  key={shortLbl}
+                  type="button"
+                  onClick={() => setMobileSkillIdx(idx)}
+                  className={`bw-seg-btn${mobileSkillIdx === idx ? ' is-active' : ''}`}
+                  style={{ fontSize: 11, padding: '7px 2px' }}
+                >
+                  {shortLbl}
+                </button>
+              ))}
+            </div>
+
+            <div key={mobileSkillIdx} className="bw-card bw-morph-pane" style={styles.skillBox}>
+              <div style={styles.skillBoxHead}>
+                <Layers size={15} color="#FF4D5A" />
+                <h3 style={styles.skillGroup}>{SKILLS[mobileSkillIdx].group}</h3>
+              </div>
+              <div className="bw-mobile-skill-grid">
+                {SKILLS[mobileSkillIdx].items.map((sk) => (
+                  <div key={sk} className="bw-mobile-skill-cell">
+                    <span style={styles.skillBulletDot} />
+                    <span>{sk}</span>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+
+          {/* Desktop: Clean 4-Card Capabilities Grid */}
+          <div className="bw-skills-grid bw-desktop-only" style={styles.skillsGrid}>
             {SKILLS.map((grp, idx) => (
               <div
                 key={grp.group}
@@ -825,25 +861,22 @@ export default function App() {
               </div>
             ))}
           </div>
-          <div className="bw-mobile-only bw-carousel-dots" aria-hidden="true">
-            {SKILLS.map((grp, i) => (
-              <button
-                key={grp.group}
-                type="button"
-                onClick={() => scrollDeckTo(skillsDeckRef, i)}
-                className={`bw-carousel-dot${skillsDeckIdx === i ? ' is-active' : ''}`}
-                style={{ border: 'none', padding: 0, cursor: 'pointer' }}
-              />
-            ))}
-          </div>
         </section>
 
         {/* EDUCATION & ACHIEVEMENTS */}
-        <section className="bw-section-pad" style={styles.section}>
-          <div className="bw-two-col mobile-snap-deck" style={styles.twoCol}>
-            <div className="bw-card reveal-bw" style={styles.ledgerCard}>
+        <section id="credentials" className="bw-section-pad" style={styles.section}>
+          <div className="reveal-bw" style={styles.sectionHeader}>
+            <div style={styles.kickerRow}>
+              <span style={styles.coralRule} />
+              <span className="mono-font" style={styles.kicker}>05 / CREDENTIALS</span>
+            </div>
+            <h2 style={styles.sectionHeading}>Education &amp; Honors</h2>
+          </div>
+
+          <div className="bw-two-col" style={styles.twoCol}>
+            <div className="bw-card reveal-bw bw-ledger-card-mobile" style={styles.ledgerCard}>
               <div style={styles.ledgerTitleRow}>
-                <GraduationCap size={18} color="#FFFFFF" />
+                <GraduationCap size={18} color="#FF4D5A" />
                 <h3 style={styles.ledgerHeading}>Education</h3>
               </div>
               <div style={styles.ledgerRows}>
@@ -852,6 +885,7 @@ export default function App() {
                     key={ed.degree}
                     style={{
                       ...styles.ledgerItem,
+                      ...styles.timelineItem,
                       ...(idx === EDUCATION.length - 1 ? { borderBottom: 'none', paddingBottom: 0 } : {}),
                     }}
                   >
@@ -867,10 +901,10 @@ export default function App() {
               </div>
             </div>
 
-            <div className="bw-card reveal-bw" style={styles.ledgerCard}>
+            <div className="bw-card reveal-bw bw-ledger-card-mobile" style={styles.ledgerCard}>
               <div style={styles.ledgerTitleRow}>
-                <Award size={18} color="#FFFFFF" />
-                <h3 style={styles.ledgerHeading}>Presentations & Achievements</h3>
+                <Award size={18} color="#FF4D5A" />
+                <h3 style={styles.ledgerHeading}>Presentations &amp; Achievements</h3>
               </div>
               <div style={styles.ledgerRows}>
                 {ACHIEVEMENTS.map((ach, idx) => (
@@ -881,8 +915,15 @@ export default function App() {
                       ...(idx === ACHIEVEMENTS.length - 1 ? { borderBottom: 'none', paddingBottom: 0 } : {}),
                     }}
                   >
-                    <strong style={styles.ledgerItemTitle}>{ach.title}</strong>
-                    <div style={styles.ledgerSub}>{ach.detail}</div>
+                    <div style={{ display: 'flex', alignItems: 'flex-start', gap: 10 }}>
+                      <span className="mono-font" style={styles.achIndex}>
+                        0{idx + 1}
+                      </span>
+                      <div style={{ display: 'grid', gap: 3 }}>
+                        <strong style={styles.ledgerItemTitle}>{ach.title}</strong>
+                        <div style={styles.ledgerSub}>{ach.detail}</div>
+                      </div>
+                    </div>
                   </div>
                 ))}
               </div>
@@ -898,7 +939,7 @@ export default function App() {
                 <AjilMark size={64} />
               </div>
               <div>
-                <span className="mono-font" style={styles.kicker}>05 / CONNECT</span>
+                <span className="mono-font" style={styles.kicker}>06 / CONNECT</span>
                 <h2 style={styles.contactTitle}>Ready for impactful engineering work.</h2>
                 <p style={styles.contactSubtitle}>
                   Ajil C Shajan · Thrissur, Kerala - reach out for full-stack web, Flutter mobile, or Django REST roles.
@@ -1922,6 +1963,28 @@ const styles = {
     borderBottom: '1px solid rgba(255, 255, 255, 0.08)',
     display: 'grid',
     gap: 4,
+  },
+  timelineItem: {
+    paddingLeft: 12,
+    borderLeft: '2px solid rgba(255, 77, 90, 0.55)',
+  },
+  skillBulletDot: {
+    width: 5,
+    height: 5,
+    borderRadius: '50%',
+    background: '#FF4D5A',
+    flexShrink: 0,
+  },
+  achIndex: {
+    fontSize: 10.5,
+    fontWeight: 700,
+    color: '#FF4D5A',
+    background: 'rgba(255, 77, 90, 0.12)',
+    border: '1px solid rgba(255, 77, 90, 0.35)',
+    borderRadius: 6,
+    padding: '2px 6px',
+    flexShrink: 0,
+    marginTop: 2,
   },
   ledgerItemTop: {
     display: 'flex',

@@ -19,9 +19,9 @@ export const PROFILE = {
   summary:
     'Computer Science graduate and Jr. Software Consultant engineering ERP, accounting, van-sales, and mobile commerce systems across Python, Django REST Framework, React.js, Flutter, MySQL, and PostgreSQL from client requirement analysis to production deployment.',
   metrics: [
-    { label: 'Focus', value: 'ERP · Mobile · APIs' },
-    { label: 'Stack', value: 'Django · React · Flutter' },
-    { label: 'Degree', value: 'B.Tech CSE · 2026' },
+    { label: 'Role', value: 'Jr. Software Consultant' },
+    { label: 'Core Stack', value: 'Flutter · React · Django' },
+    { label: 'Shipped', value: 'Product Finder & Van Sales' },
   ],
 };
 
@@ -108,7 +108,7 @@ export const EXPERIENCE = [
 export const SELECTED_PROJECTS = [
   {
     num: '03',
-    title: 'CarePulse  AI-Powered Healthcare Robot',
+    title: 'CarePulse - AI-Powered Healthcare Robot',
     tag: 'AI · IOT · MOBILE',
     tech: ['Python', 'Django', 'Flutter', 'IoT', 'AI/ML'],
     description:
