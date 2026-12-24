@@ -269,6 +269,7 @@ export default function App() {
               wordmarkSize={21}
               markRef={headerLogoRef}
               hideMark={showIntro && !introDocked}
+              paused={showIntro && !introDocked}
             />
           </a>
 
@@ -942,7 +943,7 @@ export default function App() {
           <div className="bw-card reveal-bw bw-contact-card" style={styles.contactCard}>
             <div className="bw-contact-head" style={styles.contactProfileRow}>
               <div style={styles.contactLogoBadge} className="bw-contact-badge">
-                <LogoVideoMark size={56} loop playbackRate={1.25} borderless />
+                <LogoVideoMark size={56} loop playbackRate={1.25} borderless paused={showIntro} />
               </div>
               <div style={{ minWidth: 0 }}>
                 <span className="mono-font" style={styles.kicker}>07 / CONNECT</span>

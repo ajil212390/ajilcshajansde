@@ -1,7 +1,7 @@
 import React, { useEffect, useRef } from 'react';
 
 /**
- * Faceted luxury Swiss-tech "A" monogram SVG mark (retained for static fallback if needed).
+ * Faceted luxury Swiss-tech "A" monogram SVG mark.
  */
 export function AjilMark({ size = 38 }) {
   return (
@@ -16,20 +16,9 @@ export function AjilMark({ size = 38 }) {
         flexShrink: 0,
         display: 'block',
         borderRadius: Math.round(size * 0.24),
-        boxShadow: '0 8px 20px rgba(0, 0, 0, 0.55)',
       }}
     >
       <rect width="64" height="64" rx="15" fill="#060606" />
-      <rect
-        x="1.5"
-        y="1.5"
-        width="61"
-        height="61"
-        rx="13.5"
-        stroke="#FFFFFF"
-        strokeOpacity="0.22"
-        strokeWidth="1.5"
-      />
       <path d="M28.4 15H35.4L26.8 35.6L13.2 46.8L28.4 15Z" fill="#FFFFFF" />
       <path d="M25.4 38.4L21.8 48H14.2L25.4 38.4Z" fill="#FFFFFF" />
       <path d="M36.8 16.2L45.4 34.4L37.8 37.4L33.2 26.8L36.8 16.2Z" fill="#FFFFFF" />
@@ -40,9 +29,10 @@ export function AjilMark({ size = 38 }) {
 }
 
 /**
- * Seamless slashing video logo mark blended into dark obsidian surfaces.
- * Uses no static poster and stays hidden until playback begins so the slash
- * animation always initiates cleanly from darkness without flashing a static icon first.
+ * Lightweight, zero-box-seam slashing video logo mark.
+ * Uses brightness(0.86) + contrast(1.42) + screen blend + soft radial fade so dark
+ * video margins crush completely to pure black and blend invisibly without square edges.
+ * Pauses automatically via IntersectionObserver when scrolled offscreen for smooth 60fps perf.
  */
 export function LogoVideoMark({
   size = 56,
@@ -51,7 +41,9 @@ export function LogoVideoMark({
   onStart,
   onEnded,
   borderless = false,
+  paused = false,
 }) {
+  const wrapRef = useRef(null);
   const vidRef = useRef(null);
   const startedRef = useRef(false);
 
@@ -62,7 +54,7 @@ export function LogoVideoMark({
       try {
         v.playbackRate = playbackRate;
       } catch {
-        // Ignore if browser restricts playbackRate before ready
+        // Ignore
       }
     };
     const notifyStart = () => {
@@ -88,30 +80,54 @@ export function LogoVideoMark({
     };
   }, [playbackRate, onStart]);
 
+  useEffect(() => {
+    const el = wrapRef.current;
+    const v = vidRef.current;
+    if (!el || !v) return;
+    if (paused) {
+      v.pause();
+      return;
+    }
+    const io = new IntersectionObserver(
+      (entries) => {
+        const entry = entries[0];
+        if (!entry) return;
+        if (entry.isIntersecting && !paused) {
+          v.play().catch(() => {});
+        } else {
+          v.pause();
+        }
+      },
+      { threshold: 0.05 }
+    );
+    io.observe(el);
+    return () => io.disconnect();
+  }, [paused]);
+
   return (
     <div
+      ref={wrapRef}
       style={{
         position: 'relative',
         width: size,
         height: size,
         borderRadius: borderless ? 0 : Math.round(size * 0.24),
         overflow: 'hidden',
-        background: borderless ? 'transparent' : '#060608',
-        border: borderless ? 'none' : '1px solid rgba(255, 255, 255, 0.14)',
-        mixBlendMode: borderless ? 'lighten' : 'normal',
+        background: 'transparent',
+        mixBlendMode: 'screen',
         flexShrink: 0,
         maskImage: borderless
-          ? 'radial-gradient(circle at center, black 48%, transparent 94%)'
-          : undefined,
+          ? 'radial-gradient(circle at center, black 34%, rgba(0, 0, 0, 0.45) 58%, transparent 78%)'
+          : 'radial-gradient(circle at center, black 55%, transparent 98%)',
         WebkitMaskImage: borderless
-          ? 'radial-gradient(circle at center, black 48%, transparent 94%)'
-          : undefined,
+          ? 'radial-gradient(circle at center, black 34%, rgba(0, 0, 0, 0.45) 58%, transparent 78%)'
+          : 'radial-gradient(circle at center, black 55%, transparent 98%)',
       }}
     >
       <video
         ref={vidRef}
         src="/ajil-logo-anim.mp4"
-        autoPlay
+        autoPlay={!paused}
         muted
         playsInline
         preload="auto"
@@ -123,25 +139,12 @@ export function LogoVideoMark({
           height: '100%',
           objectFit: 'cover',
           objectPosition: '50% 50%',
-          transform: 'scale(1.06)',
-          filter: borderless ? 'contrast(1.24) brightness(0.94)' : 'contrast(1.22) brightness(0.95)',
-          mixBlendMode: borderless ? 'normal' : 'lighten',
+          transform: borderless ? 'scale(1.12)' : 'scale(1.1)',
+          filter: 'brightness(0.84) contrast(1.42)',
           display: 'block',
           pointerEvents: 'none',
         }}
       />
-      {!borderless && (
-        <span
-          aria-hidden="true"
-          style={{
-            position: 'absolute',
-            inset: 0,
-            boxShadow: 'inset 0 0 8px 2px #050507',
-            borderRadius: 'inherit',
-            pointerEvents: 'none',
-          }}
-        />
-      )}
     </div>
   );
 }
@@ -151,6 +154,7 @@ export default function AjilLogo({
   wordmarkSize = 21,
   markRef,
   hideMark = false,
+  paused = false,
 }) {
   return (
     <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10, whiteSpace: 'nowrap' }}>
@@ -158,12 +162,12 @@ export default function AjilLogo({
         ref={markRef}
         style={{
           opacity: hideMark ? 0 : 1,
-          transition: 'opacity 180ms ease',
+          transition: 'opacity 160ms ease',
           display: 'inline-flex',
           flexShrink: 0,
         }}
       >
-        <LogoVideoMark size={size} loop playbackRate={1.25} borderless />
+        <LogoVideoMark size={size} loop playbackRate={1.25} borderless paused={paused} />
       </div>
       <span
         style={{

@@ -163,7 +163,7 @@ a {
 }
 
 .hero-bg-kenburns {
-  animation: bgSlowZoom 24s ease-in-out infinite;
+  transform: scale(1.02);
 }
 
 .bw-beacon {
@@ -213,84 +213,36 @@ a {
   animation-play-state: paused;
 }
 
-/* Scroll Reveal with Smooth Depth Resolve */
+/* Scroll Reveal with Fast GPU Depth Resolve */
 .reveal-bw {
   opacity: 0;
-  transform: translateY(22px) scale(0.975);
-  transition: opacity 640ms cubic-bezier(0.22, 1, 0.36, 1),
-    transform 640ms cubic-bezier(0.22, 1, 0.36, 1);
+  transform: translate3d(0, 14px, 0);
+  transition: opacity 420ms cubic-bezier(0.22, 1, 0.36, 1),
+    transform 420ms cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .reveal-bw.is-visible {
   opacity: 1;
-  transform: translateY(0) scale(1);
-}
-
-/* Holographic Conic Light Border & Atmospheric Orbs */
-@property --bw-angle {
-  syntax: '<angle>';
-  initial-value: 0deg;
-  inherits: false;
-}
-
-@keyframes holoSpin {
-  0% {
-    --bw-angle: 0deg;
-  }
-  100% {
-    --bw-angle: 360deg;
-  }
-}
-
-@keyframes auroraDrift {
-  0%,
-  100% {
-    transform: translate3d(0px, 0px, 0) scale(1);
-  }
-  50% {
-    transform: translate3d(18px, -14px, 0) scale(1.08);
-  }
+  transform: translate3d(0, 0, 0);
 }
 
 @keyframes mobileMorphIn {
   0% {
     opacity: 0;
-    transform: translateY(10px) scale(0.975);
+    transform: translate3d(0, 8px, 0);
   }
   100% {
     opacity: 1;
-    transform: translateY(0) scale(1);
+    transform: translate3d(0, 0, 0);
   }
 }
 
 .bw-aurora-orb {
-  animation: auroraDrift 11s ease-in-out infinite;
+  display: none;
 }
 
 .bw-holo-card {
   position: relative;
-}
-
-.bw-holo-card::before {
-  content: '';
-  position: absolute;
-  inset: -1px;
-  border-radius: inherit;
-  padding: 1px;
-  background: conic-gradient(
-    from var(--bw-angle),
-    rgba(255, 255, 255, 0.05) 0deg,
-    rgba(255, 255, 255, 0.32) 65deg,
-    rgba(255, 77, 90, 0.52) 110deg,
-    rgba(255, 255, 255, 0.06) 170deg,
-    rgba(255, 255, 255, 0.05) 360deg
-  );
-  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
-  -webkit-mask-composite: xor;
-  mask-composite: exclude;
-  pointer-events: none;
-  animation: holoSpin 7s linear infinite;
-  opacity: 0.72;
 }
 
 @media (min-width: 769px) {
