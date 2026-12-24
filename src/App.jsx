@@ -266,7 +266,7 @@ export default function App() {
       >
         <div className="bw-nav-inner" style={styles.navInner}>
           <a href="#top" style={styles.brandLink} aria-label="Ajil Home">
-            <AjilLogo size={21} />
+            <AjilLogo size={21} ready={heroReady} />
           </a>
 
           <nav className="bw-desktop-nav" style={styles.navLinks} aria-label="Primary navigation">

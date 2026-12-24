@@ -183,9 +183,10 @@ export function LogoVideoMark({
 }
 
 /**
- * Static crisp navbar wordmark pairing the faceted "A" emblem seamlessly with "JIL" -> "AJIL".
+ * Navbar wordmark pairing the faceted "A" emblem seamlessly with "JIL" -> "AJIL".
+ * On initial reveal (`ready`), "JIL" slides out smoothly from behind the "A" emblem.
  */
-export default function AjilLogo({ size = 21 }) {
+export default function AjilLogo({ size = 21, ready = true }) {
   return (
     <div
       aria-label="AJIL"
@@ -196,20 +197,23 @@ export default function AjilLogo({ size = 21 }) {
         whiteSpace: 'nowrap',
       }}
     >
-      <AjilMark size={size} framed={false} />
-      <span
-        style={{
-          fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
-          fontWeight: 800,
-          fontSize: Math.round(size * 1.24),
-          lineHeight: 0.85,
-          letterSpacing: '0.03em',
-          color: '#FFFFFF',
-          display: 'inline-block',
-          transform: 'translateY(0.5px)',
-        }}
-      >
-        JIL
+      <span className={`ajil-logo-mark${ready ? ' is-ready' : ''}`}>
+        <AjilMark size={size} framed={false} />
+      </span>
+      <span className="ajil-logo-mask">
+        <span
+          className={`ajil-logo-jil${ready ? ' is-ready' : ''}`}
+          style={{
+            fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
+            fontWeight: 800,
+            fontSize: Math.round(size * 1.24),
+            lineHeight: 0.85,
+            letterSpacing: '0.03em',
+            color: '#FFFFFF',
+          }}
+        >
+          JIL
+        </span>
       </span>
     </div>
   );

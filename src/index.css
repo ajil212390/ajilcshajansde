@@ -202,6 +202,66 @@ a {
   will-change: transform, opacity;
 }
 
+/* Navbar "AJIL" Logo Reveal — "JIL" slides smoothly out from behind the "A" emblem */
+@keyframes logoMarkSettle {
+  0% {
+    opacity: 0;
+    transform: scale(0.86);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+@keyframes logoJilEmerge {
+  0% {
+    opacity: 0;
+    transform: translate3d(-108%, 0.5px, 0);
+  }
+  22% {
+    opacity: 1;
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0.5px, 0);
+  }
+}
+
+.ajil-logo-mark {
+  position: relative;
+  z-index: 2;
+  display: inline-flex;
+  flex-shrink: 0;
+  opacity: 0;
+}
+
+.ajil-logo-mark.is-ready {
+  animation: logoMarkSettle 540ms cubic-bezier(0.16, 1, 0.3, 1) 40ms both;
+  will-change: transform, opacity;
+}
+
+.ajil-logo-mask {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  overflow: hidden;
+  padding: 2px 2px 2px 0;
+  margin: -2px -2px -2px 0;
+}
+
+.ajil-logo-jil {
+  display: inline-block;
+  transform: translate3d(-108%, 0.5px, 0);
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.ajil-logo-jil.is-ready {
+  animation: logoJilEmerge 760ms cubic-bezier(0.16, 1, 0.3, 1) 280ms both;
+}
+
 .hero-bg-kenburns {
   transform: scale(1.02);
 }
