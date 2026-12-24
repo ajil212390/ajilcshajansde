@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useRef } from 'react';
 
 /**
  * Faceted luxury Swiss-tech "A" monogram SVG mark (retained for static fallback if needed).
@@ -52,7 +52,6 @@ export function LogoVideoMark({
   borderless = false,
 }) {
   const vidRef = useRef(null);
-  const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
     const v = vidRef.current;
@@ -64,20 +63,12 @@ export function LogoVideoMark({
         // Ignore if browser restricts playbackRate before ready
       }
     };
-    const markPlaying = () => setPlaying(true);
-
     applySpeed();
-    if (!v.paused && v.readyState >= 2) setPlaying(true);
-
     v.addEventListener('loadedmetadata', applySpeed);
     v.addEventListener('play', applySpeed);
-    v.addEventListener('playing', markPlaying);
-    v.addEventListener('timeupdate', markPlaying);
     return () => {
       v.removeEventListener('loadedmetadata', applySpeed);
       v.removeEventListener('play', applySpeed);
-      v.removeEventListener('playing', markPlaying);
-      v.removeEventListener('timeupdate', markPlaying);
     };
   }, [playbackRate]);
 
@@ -120,8 +111,6 @@ export function LogoVideoMark({
           mixBlendMode: 'lighten',
           display: 'block',
           pointerEvents: 'none',
-          opacity: playing ? 1 : 0,
-          transition: 'opacity 320ms cubic-bezier(0.22, 1, 0.36, 1)',
         }}
       />
       {!borderless && (
