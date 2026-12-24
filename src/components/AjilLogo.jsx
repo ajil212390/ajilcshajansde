@@ -1,7 +1,7 @@
-import React, { useEffect, useRef } from 'react';
+import React, { useEffect, useRef, useState } from 'react';
 
 /**
- * Faceted luxury Swiss-tech "A" monogram SVG mark for static crisp UI (navbar).
+ * Faceted luxury Swiss-tech "A" monogram SVG mark (retained for static fallback if needed).
  */
 export function AjilMark({ size = 38 }) {
   return (
@@ -40,17 +40,19 @@ export function AjilMark({ size = 38 }) {
 }
 
 /**
- * Seamless high-speed slashing video logo mark blended into dark obsidian surfaces.
- * Tightly crops the center 1:1 emblem area to maintain exact badge sizing and exclude corner marks.
+ * Seamless slashing video logo mark blended into dark obsidian surfaces.
+ * Uses no static poster and stays hidden until playback begins so the slash
+ * animation always initiates cleanly from darkness without flashing a static icon first.
  */
 export function LogoVideoMark({
   size = 56,
   loop = false,
-  playbackRate = 2.0,
+  playbackRate = 1.4,
   onEnded,
   borderless = false,
 }) {
   const vidRef = useRef(null);
+  const [playing, setPlaying] = useState(false);
 
   useEffect(() => {
     const v = vidRef.current;
@@ -62,12 +64,20 @@ export function LogoVideoMark({
         // Ignore if browser restricts playbackRate before ready
       }
     };
+    const markPlaying = () => setPlaying(true);
+
     applySpeed();
+    if (!v.paused && v.readyState >= 2) setPlaying(true);
+
     v.addEventListener('loadedmetadata', applySpeed);
     v.addEventListener('play', applySpeed);
+    v.addEventListener('playing', markPlaying);
+    v.addEventListener('timeupdate', markPlaying);
     return () => {
       v.removeEventListener('loadedmetadata', applySpeed);
       v.removeEventListener('play', applySpeed);
+      v.removeEventListener('playing', markPlaying);
+      v.removeEventListener('timeupdate', markPlaying);
     };
   }, [playbackRate]);
 
@@ -79,18 +89,18 @@ export function LogoVideoMark({
         height: size,
         borderRadius: Math.round(size * 0.24),
         overflow: 'hidden',
-        background: '#050507',
-        border: borderless ? 'none' : '1px solid rgba(255, 255, 255, 0.16)',
+        background: borderless ? 'transparent' : '#050507',
+        border: borderless ? 'none' : '1px solid rgba(255, 255, 255, 0.14)',
         flexShrink: 0,
       }}
     >
       <video
         ref={vidRef}
         src="/ajil-logo-anim.mp4"
-        poster="/ajil-logo.png"
         autoPlay
         muted
         playsInline
+        preload="auto"
         loop={loop}
         onEnded={onEnded}
         aria-label="Animated Ajil logo"
@@ -104,19 +114,22 @@ export function LogoVideoMark({
           mixBlendMode: 'lighten',
           display: 'block',
           pointerEvents: 'none',
+          opacity: playing ? 1 : 0,
+          transition: 'opacity 140ms ease',
         }}
       />
-      {/* Soft vignette edge mask so video blends cleanly into surrounding card */}
-      <span
-        aria-hidden="true"
-        style={{
-          position: 'absolute',
-          inset: 0,
-          boxShadow: 'inset 0 0 8px 2px #050507',
-          borderRadius: 'inherit',
-          pointerEvents: 'none',
-        }}
-      />
+      {!borderless && (
+        <span
+          aria-hidden="true"
+          style={{
+            position: 'absolute',
+            inset: 0,
+            boxShadow: 'inset 0 0 8px 2px #050507',
+            borderRadius: 'inherit',
+            pointerEvents: 'none',
+          }}
+        />
+      )}
     </div>
   );
 }
@@ -124,7 +137,7 @@ export function LogoVideoMark({
 export default function AjilLogo({ size = 36, wordmarkSize = 21 }) {
   return (
     <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10, whiteSpace: 'nowrap' }}>
-      <AjilMark size={size} />
+      <LogoVideoMark size={size} loop playbackRate={1.35} />
       <span
         style={{
           fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",

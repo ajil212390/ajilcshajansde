@@ -2,8 +2,9 @@ import React, { useEffect, useRef, useState } from 'react';
 import { LogoVideoMark } from './AjilLogo';
 
 /**
- * Architectural opening reveal featuring the fast-paced slashing video logo mark
- * blended into the exact badge space, followed by a silk curtain lift.
+ * Architectural opening reveal featuring the slashing video logo mark
+ * emerging straight from darkness (no pre-flash static logo) inside the
+ * exact 88x88 emblem space, followed by a smooth silk curtain lift.
  */
 export default function IntroSplash({ onComplete }) {
   const [phase, setPhase] = useState('enter'); // 'enter' | 'lift' | 'done'
@@ -22,8 +23,8 @@ export default function IntroSplash({ onComplete }) {
   useEffect(() => {
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    // Failsafe timer if autoplay finishes early or stalls (~2.15s at 2.15x playback)
-    const fallbackTimer = setTimeout(triggerLift, 2150);
+    // Failsafe timer if autoplay finishes early or stalls (~2.85s at 1.4x playback)
+    const fallbackTimer = setTimeout(triggerLift, 3600);
     return () => {
       clearTimeout(fallbackTimer);
       document.body.style.overflow = prev;
@@ -54,14 +55,14 @@ export default function IntroSplash({ onComplete }) {
           transform: isLifting ? 'translateY(-22px) scale(0.98)' : 'translateY(0) scale(1)',
         }}
       >
-        {/* Exact 88x88 badge space inside 116x116 emblemShell */}
+        {/* Exact 88x88 badge space inside 116x116 emblemShell; borderless so sparks ignite from darkness */}
         <div style={st.emblemShell}>
-          <div className="intro-halo-pulse" style={st.haloRing} aria-hidden="true" />
           <div style={st.logoBadgeWrap}>
             <LogoVideoMark
               size={88}
-              playbackRate={2.15}
-              onEnded={() => setTimeout(triggerLift, 160)}
+              playbackRate={1.4}
+              borderless
+              onEnded={() => setTimeout(triggerLift, 180)}
             />
           </div>
         </div>
@@ -139,20 +140,12 @@ const st = {
     alignItems: 'center',
     justifyContent: 'center',
   },
-  haloRing: {
-    position: 'absolute',
-    inset: 0,
-    borderRadius: 30,
-    border: '1px solid rgba(255, 77, 90, 0.32)',
-    pointerEvents: 'none',
-  },
   logoBadgeWrap: {
     position: 'relative',
     width: 88,
     height: 88,
     borderRadius: 22,
     overflow: 'hidden',
-    boxShadow: '0 24px 56px rgba(0, 0, 0, 0.85), 0 0 40px rgba(255, 77, 90, 0.16)',
   },
   textMask: {
     overflow: 'hidden',
