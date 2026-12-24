@@ -52,6 +52,7 @@ export default function App() {
   const [showIntro, setShowIntro] = useState(
     () => typeof window === 'undefined' || new URLSearchParams(window.location.search).get('nointro') !== '1'
   );
+  const [introRevealing, setIntroRevealing] = useState(false);
   const [navBubble, setNavBubble] = useState({ left: 0, width: 0, visible: false });
   const [navHidden, setNavHidden] = useState(false);
   const [mobileProjTab, setMobileProjTab] = useState({
@@ -234,7 +235,11 @@ export default function App() {
       {showIntro && (
         <IntroSplash
           key={introKey}
-          onComplete={() => setShowIntro(false)}
+          onRevealStart={() => setIntroRevealing(true)}
+          onComplete={() => {
+            setShowIntro(false);
+            setIntroRevealing(false);
+          }}
         />
       )}
 
@@ -350,7 +355,16 @@ export default function App() {
             <div className="bw-aurora-orb" style={styles.auroraWhite} />
           </div>
 
-          <div className="bw-hero-pad" style={styles.heroContainer}>
+          <div
+            className="bw-hero-pad"
+            style={{
+              ...styles.heroContainer,
+              transform: showIntro && !introRevealing ? 'scale(0.955)' : 'scale(1)',
+              opacity: showIntro && !introRevealing ? 0.65 : 1,
+              transition:
+                'transform 760ms cubic-bezier(0.22, 1, 0.36, 1), opacity 620ms cubic-bezier(0.22, 1, 0.36, 1)',
+            }}
+          >
             <div className="bw-hero-grid" style={styles.heroGrid}>
               <div style={styles.heroLeft}>
                 <div className="hero-enter-1" style={styles.heroBadges}>

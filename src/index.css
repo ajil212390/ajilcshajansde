@@ -982,3 +982,85 @@ a {
     display: inline !important;
   }
 }
+
+@property --portal-r {
+  syntax: '<length>';
+  inherits: false;
+  initial-value: 0vmax;
+}
+
+@property --portal-ring {
+  syntax: '<number>';
+  inherits: false;
+  initial-value: 0;
+}
+
+@keyframes introPortalOpen {
+  0% {
+    --portal-r: 0vmax;
+    --portal-ring: 0.25;
+  }
+  12% {
+    --portal-ring: 1;
+  }
+  80% {
+    --portal-ring: 0.72;
+  }
+  100% {
+    --portal-r: 86vmax;
+    --portal-ring: 0;
+  }
+}
+
+@keyframes introSlashFlash {
+  0% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(-28deg) scaleX(0.08);
+  }
+  26% {
+    opacity: 1;
+    transform: translate(-50%, -50%) rotate(-28deg) scaleX(1.1);
+  }
+  100% {
+    opacity: 0;
+    transform: translate(-50%, -50%) rotate(-28deg) scaleX(2.4);
+  }
+}
+
+.intro-portal-backdrop {
+  position: fixed;
+  inset: 0;
+  background: #050507;
+}
+
+.intro-portal-backdrop.is-revealing {
+  background: radial-gradient(
+    circle at 50% 50%,
+    transparent calc(var(--portal-r) - 1px),
+    rgba(255, 255, 255, calc(var(--portal-ring) * 0.55)) var(--portal-r),
+    rgba(255, 77, 90, calc(var(--portal-ring) * 0.95)) calc(var(--portal-r) + 0.25vmax),
+    rgba(255, 77, 90, calc(var(--portal-ring) * 0.32)) calc(var(--portal-r) + 1.1vmax),
+    #050507 calc(var(--portal-r) + 2.6vmax)
+  );
+  animation: introPortalOpen 780ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  transition: opacity 220ms ease 560ms;
+  opacity: 0;
+}
+
+.intro-slash-flash {
+  position: fixed;
+  left: 50%;
+  top: 50%;
+  width: 240px;
+  height: 2px;
+  border-radius: 999px;
+  background: linear-gradient(90deg, transparent 0%, #ff4d5a 35%, #ffffff 50%, #ff4d5a 65%, transparent 100%);
+  box-shadow: 0 0 22px rgba(255, 77, 90, 0.85);
+  pointer-events: none;
+  opacity: 0;
+  will-change: transform, opacity;
+}
+
+.intro-slash-flash.is-revealing {
+  animation: introSlashFlash 460ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+}
