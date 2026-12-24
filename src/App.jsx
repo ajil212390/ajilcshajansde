@@ -867,63 +867,70 @@ export default function App() {
           </div>
         </section>
 
-        {/* EDUCATION & ACHIEVEMENTS */}
-        <section id="credentials" className="bw-section-pad" style={styles.section}>
+        {/* EDUCATION */}
+        <section id="education" className="bw-section-pad" style={styles.section}>
           <div className="reveal-bw" style={styles.sectionHeader}>
             <div style={styles.kickerRow}>
               <span style={styles.coralRule} />
-              <span className="mono-font" style={styles.kicker}>05 / CREDENTIALS</span>
+              <span className="mono-font" style={styles.kicker}>05 / ACADEMIC FOUNDATION</span>
             </div>
-            <h2 style={styles.sectionHeading}>Education &amp; Honors</h2>
+            <h2 style={styles.sectionHeading}>Education</h2>
           </div>
 
-          <div style={{ display: 'grid', gap: 18 }}>
-            {/* Row 1: Two Balanced Education Cards */}
-            <div className="bw-two-col" style={styles.twoCol}>
-              {EDUCATION.map((ed, idx) => (
-                <div
-                  key={ed.degree}
-                  className="bw-card reveal-bw bw-ledger-card-mobile"
-                  style={{
-                    ...styles.eduCard,
-                    transitionDelay: `${idx * 80}ms`,
-                  }}
-                >
-                  <div style={styles.eduCardTop}>
-                    <div style={styles.eduBadgeGroup}>
-                      <span style={styles.eduIconWrap}>
-                        <GraduationCap size={15} color="#FF4D5A" />
-                      </span>
-                      <span className="mono-font" style={styles.eduPeriod}>{ed.period}</span>
-                    </div>
-                    <span className="mono-font" style={styles.scoreTagCoral}>{ed.score}</span>
+          <div className="bw-two-col" style={styles.twoCol}>
+            {EDUCATION.map((ed, idx) => (
+              <div
+                key={ed.degree}
+                className="bw-card reveal-bw bw-ledger-card-mobile"
+                style={{
+                  ...styles.eduCard,
+                  transitionDelay: `${idx * 80}ms`,
+                }}
+              >
+                <div style={styles.eduCardTop}>
+                  <div style={styles.eduBadgeGroup}>
+                    <span style={styles.eduIconWrap}>
+                      <GraduationCap size={15} color="#FF4D5A" />
+                    </span>
+                    <span className="mono-font" style={styles.eduPeriod}>{ed.period}</span>
                   </div>
-                  <h3 style={styles.eduDegree}>{ed.degree}</h3>
-                  <div style={styles.ledgerSub}>{ed.school}</div>
+                  <span className="mono-font" style={styles.scoreTagCoral}>{ed.score}</span>
                 </div>
-              ))}
-            </div>
+                <h3 style={styles.eduDegree}>{ed.degree}</h3>
+                <div style={styles.ledgerSub}>{ed.school}</div>
+              </div>
+            ))}
+          </div>
+        </section>
 
-            {/* Row 2: 2x2 Bento Grid for Presentations & Achievements */}
-            <div className="bw-two-col" style={styles.twoCol}>
-              {ACHIEVEMENTS.map((ach, idx) => (
-                <div
-                  key={ach.title}
-                  className="bw-card reveal-bw bw-ledger-card-mobile"
-                  style={{
-                    ...styles.achCard,
-                    transitionDelay: `${idx * 70}ms`,
-                  }}
-                >
-                  <div style={styles.achCardTop}>
-                    <span className="mono-font" style={styles.achIndex}>0{idx + 1}</span>
-                    <Award size={14} color="#71717A" />
-                  </div>
-                  <strong style={styles.achCardTitle}>{ach.title}</strong>
-                  <div style={styles.ledgerSub}>{ach.detail}</div>
-                </div>
-              ))}
+        {/* PRESENTATIONS, HONORS & ACHIEVEMENTS */}
+        <section id="achievements" className="bw-section-pad" style={styles.section}>
+          <div className="reveal-bw" style={styles.sectionHeader}>
+            <div style={styles.kickerRow}>
+              <span style={styles.coralRule} />
+              <span className="mono-font" style={styles.kicker}>06 / RECOGNITION &amp; LEADERSHIP</span>
             </div>
+            <h2 style={styles.sectionHeading}>Presentations &amp; Achievements</h2>
+          </div>
+
+          <div className="bw-two-col" style={styles.twoCol}>
+            {ACHIEVEMENTS.map((ach, idx) => (
+              <div
+                key={ach.title}
+                className="bw-card reveal-bw bw-ledger-card-mobile"
+                style={{
+                  ...styles.achCard,
+                  transitionDelay: `${idx * 70}ms`,
+                }}
+              >
+                <div style={styles.achCardTop}>
+                  <span className="mono-font" style={styles.achIndex}>0{idx + 1}</span>
+                  <Award size={14} color="#71717A" />
+                </div>
+                <strong style={styles.achCardTitle}>{ach.title}</strong>
+                <div style={styles.ledgerSub}>{ach.detail}</div>
+              </div>
+            ))}
           </div>
         </section>
 
@@ -935,7 +942,7 @@ export default function App() {
                 <AjilMark size={64} />
               </div>
               <div>
-                <span className="mono-font" style={styles.kicker}>06 / CONNECT</span>
+                <span className="mono-font" style={styles.kicker}>07 / CONNECT</span>
                 <h2 style={styles.contactTitle}>Ready for impactful engineering work.</h2>
                 <p style={styles.contactSubtitle}>
                   Ajil C Shajan · Thrissur, Kerala - reach out for full-stack web, Flutter mobile, or Django REST roles.
