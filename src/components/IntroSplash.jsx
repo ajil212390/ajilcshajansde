@@ -1,41 +1,28 @@
-import React, { useEffect, useRef, useState } from 'react';
+import React, { useEffect, useState } from 'react';
+import { AjilMark } from './AjilLogo';
 
 /**
- * Refined architectural opening reveal featuring Ajil's bespoke A mark,
- * precision dot-grid studio depth, technical kinetic title, and silk curtain lift.
+ * Architectural opening reveal featuring the faceted "A" logo slicing assembly,
+ * precision dot-grid depth, technical kinetic title, and silk curtain lift.
  */
 export default function IntroSplash({ onComplete }) {
   const [phase, setPhase] = useState('enter'); // 'enter' | 'lift' | 'done'
-  const skippedRef = useRef(false);
-
-  const dismiss = () => {
-    if (skippedRef.current) return;
-    skippedRef.current = true;
-    setPhase('lift');
-    setTimeout(() => {
-      setPhase('done');
-      onComplete?.();
-    }, 620);
-  };
 
   useEffect(() => {
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    const timer = setTimeout(dismiss, 1450);
+    const liftTimer = setTimeout(() => {
+      setPhase('lift');
+    }, 1550);
+    const doneTimer = setTimeout(() => {
+      setPhase('done');
+      onComplete?.();
+    }, 2170);
     return () => {
-      clearTimeout(timer);
+      clearTimeout(liftTimer);
+      clearTimeout(doneTimer);
       document.body.style.overflow = prev;
     };
-  }, []);
-
-  useEffect(() => {
-    const onKey = (e) => {
-      if (e.key === 'Escape' || e.key === ' ' || e.key === 'Enter') {
-        dismiss();
-      }
-    };
-    window.addEventListener('keydown', onKey);
-    return () => window.removeEventListener('keydown', onKey);
   }, []);
 
   if (phase === 'done') return null;
@@ -63,11 +50,11 @@ export default function IntroSplash({ onComplete }) {
           transform: isLifting ? 'translateY(-24px) scale(0.98)' : 'translateY(0) scale(1)',
         }}
       >
-        {/* Subtle Optical Precision Ring + Bespoke Faceted A Logo */}
+        {/* Slicing Faceted A Logo + Precision Pulse Halo */}
         <div style={st.emblemShell}>
           <div className="intro-halo-pulse" style={st.haloRing} aria-hidden="true" />
-          <div className="intro-emblem-pop" style={st.logoBadgeWrap}>
-            <img src="/ajil-logo.png" alt="Ajil logo" style={st.logoImg} />
+          <div style={st.logoBadgeWrap}>
+            <AjilMark size={88} animated />
             <span aria-hidden="true" className="intro-sheen-bar" style={st.sheenBar} />
           </div>
         </div>
@@ -90,15 +77,6 @@ export default function IntroSplash({ onComplete }) {
           API · MOBILE · WEB ARCHITECTURE
         </div>
       </div>
-
-      <button
-        type="button"
-        onClick={dismiss}
-        className="mono-font"
-        style={st.skipBtn}
-      >
-        Skip →
-      </button>
     </div>
   );
 }
@@ -169,15 +147,7 @@ const st = {
     height: 88,
     borderRadius: 22,
     overflow: 'hidden',
-    border: '1.5px solid rgba(255, 255, 255, 0.22)',
-    background: '#060606',
     boxShadow: '0 24px 56px rgba(0, 0, 0, 0.85), 0 0 40px rgba(255, 77, 90, 0.16)',
-  },
-  logoImg: {
-    width: '100%',
-    height: '100%',
-    objectFit: 'cover',
-    display: 'block',
   },
   sheenBar: {
     position: 'absolute',
@@ -216,18 +186,5 @@ const st = {
     fontSize: 10.5,
     letterSpacing: '0.2em',
     color: '#A1A1AA',
-  },
-  skipBtn: {
-    position: 'absolute',
-    right: 22,
-    bottom: 24,
-    padding: '6px 12px',
-    borderRadius: 999,
-    border: '1px solid rgba(255, 255, 255, 0.14)',
-    background: 'rgba(255, 255, 255, 0.04)',
-    color: '#A1A1AA',
-    fontSize: 11,
-    letterSpacing: '0.06em',
-    cursor: 'pointer',
   },
 };

@@ -947,7 +947,7 @@ export default function App() {
           <div className="bw-card reveal-bw bw-contact-card" style={styles.contactCard}>
             <div className="bw-contact-head" style={styles.contactProfileRow}>
               <div style={styles.contactLogoBadge} className="bw-beacon bw-contact-badge">
-                <AjilMark size={56} />
+                <AjilMark size={56} animated loop />
               </div>
               <div style={{ minWidth: 0 }}>
                 <span className="mono-font" style={styles.kicker}>07 / CONNECT</span>
@@ -1004,21 +1004,7 @@ export default function App() {
 
           <footer className="bw-footer-mobile" style={styles.footer}>
             <span className="mono-font">© {new Date().getFullYear()} AJIL C SHAJAN</span>
-            <div className="bw-footer-meta" style={{ display: 'inline-flex', alignItems: 'center', gap: 14, flexWrap: 'wrap' }}>
-              <span>Thrissur, Kerala · {PROFILE.email}</span>
-              <button
-                type="button"
-                onClick={() => {
-                  window.scrollTo({ top: 0, behavior: 'smooth' });
-                  setIntroKey((k) => k + 1);
-                  setShowIntro(true);
-                }}
-                className="mono-font"
-                style={styles.replayIntroBtn}
-              >
-                Replay Intro ↻
-              </button>
-            </div>
+            <span>Thrissur, Kerala · {PROFILE.email}</span>
           </footer>
         </section>
       </main>
@@ -2131,9 +2117,9 @@ const styles = {
     flexWrap: 'wrap',
   },
   contactLogoBadge: {
-    width: 64,
-    height: 64,
-    borderRadius: 16,
+    width: 56,
+    height: 56,
+    borderRadius: 14,
     flexShrink: 0,
   },
   contactTitle: {
@@ -2165,15 +2151,6 @@ const styles = {
     flexWrap: 'wrap',
     fontSize: 12.5,
     color: '#71717A',
-  },
-  replayIntroBtn: {
-    background: 'rgba(255, 255, 255, 0.05)',
-    border: '1px solid rgba(255, 255, 255, 0.14)',
-    color: '#D4D4D8',
-    fontSize: 10.5,
-    padding: '4px 10px',
-    borderRadius: 999,
-    cursor: 'pointer',
   },
   mediaBtnReset: {
     width: '100%',
