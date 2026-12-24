@@ -3,22 +3,36 @@ import React, { useEffect, useRef } from 'react';
 /**
  * Faceted luxury Swiss-tech "A" monogram SVG mark.
  */
-export function AjilMark({ size = 38 }) {
+export function AjilMark({ size = 38, framed = true }) {
   return (
     <svg
-      width={size}
+      width={framed ? size : Math.round(size * 1.14)}
       height={size}
-      viewBox="0 0 64 64"
+      viewBox={framed ? '0 0 64 64' : '12.5 14.5 39.2 34'}
       fill="none"
       xmlns="http://www.w3.org/2000/svg"
-      aria-label="Ajil bespoke A logo"
+      aria-hidden="true"
       style={{
         flexShrink: 0,
         display: 'block',
-        borderRadius: Math.round(size * 0.24),
+        borderRadius: framed ? Math.round(size * 0.24) : 0,
       }}
     >
-      <rect width="64" height="64" rx="15" fill="#060606" />
+      {framed && (
+        <>
+          <rect width="64" height="64" rx="15" fill="#060606" />
+          <rect
+            x="1.5"
+            y="1.5"
+            width="61"
+            height="61"
+            rx="13.5"
+            stroke="#FFFFFF"
+            strokeOpacity="0.2"
+            strokeWidth="1.5"
+          />
+        </>
+      )}
       <path d="M28.4 15H35.4L26.8 35.6L13.2 46.8L28.4 15Z" fill="#FFFFFF" />
       <path d="M25.4 38.4L21.8 48H14.2L25.4 38.4Z" fill="#FFFFFF" />
       <path d="M36.8 16.2L45.4 34.4L37.8 37.4L33.2 26.8L36.8 16.2Z" fill="#FFFFFF" />
@@ -30,7 +44,7 @@ export function AjilMark({ size = 38 }) {
 
 /**
  * Lightweight, zero-box-seam slashing video logo mark.
- * Uses brightness(0.86) + contrast(1.42) + screen blend + soft radial fade so dark
+ * Uses brightness(0.84) + contrast(1.42) + screen blend + soft radial fade so dark
  * video margins crush completely to pure black and blend invisibly without square edges.
  * Pauses automatically via IntersectionObserver when scrolled offscreen for smooth 60fps perf.
  */
@@ -149,39 +163,34 @@ export function LogoVideoMark({
   );
 }
 
-export default function AjilLogo({
-  size = 36,
-  wordmarkSize = 21,
-  markRef,
-  hideMark = false,
-  paused = false,
-}) {
+/**
+ * Static crisp navbar wordmark pairing the faceted "A" emblem seamlessly with "JIL" -> "AJIL".
+ */
+export default function AjilLogo({ size = 21 }) {
   return (
-    <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10, whiteSpace: 'nowrap' }}>
-      <div
-        ref={markRef}
-        style={{
-          opacity: hideMark ? 0 : 1,
-          transition: 'opacity 160ms ease',
-          display: 'inline-flex',
-          flexShrink: 0,
-        }}
-      >
-        <LogoVideoMark size={size} loop playbackRate={1.25} borderless paused={paused} />
-      </div>
+    <div
+      aria-label="AJIL"
+      style={{
+        display: 'inline-flex',
+        alignItems: 'center',
+        gap: 3,
+        whiteSpace: 'nowrap',
+      }}
+    >
+      <AjilMark size={size} framed={false} />
       <span
         style={{
           fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
           fontWeight: 800,
-          fontSize: wordmarkSize,
-          lineHeight: 1,
-          letterSpacing: '-0.04em',
+          fontSize: Math.round(size * 1.24),
+          lineHeight: 0.85,
+          letterSpacing: '0.03em',
           color: '#FFFFFF',
-          display: 'inline-flex',
-          alignItems: 'center',
+          display: 'inline-block',
+          transform: 'translateY(0.5px)',
         }}
       >
-        Ajil
+        JIL
       </span>
     </div>
   );
