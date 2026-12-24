@@ -47,7 +47,7 @@ export function AjilMark({ size = 38 }) {
 export function LogoVideoMark({
   size = 56,
   loop = false,
-  playbackRate = 1.4,
+  playbackRate = 1.25,
   onEnded,
   borderless = false,
 }) {
@@ -89,9 +89,15 @@ export function LogoVideoMark({
         height: size,
         borderRadius: Math.round(size * 0.24),
         overflow: 'hidden',
-        background: borderless ? 'transparent' : '#050507',
+        background: borderless ? 'transparent' : '#060709',
         border: borderless ? 'none' : '1px solid rgba(255, 255, 255, 0.14)',
         flexShrink: 0,
+        maskImage: borderless
+          ? 'radial-gradient(circle at center, black 54%, transparent 96%)'
+          : undefined,
+        WebkitMaskImage: borderless
+          ? 'radial-gradient(circle at center, black 54%, transparent 96%)'
+          : undefined,
       }}
     >
       <video
@@ -110,12 +116,12 @@ export function LogoVideoMark({
           objectFit: 'cover',
           objectPosition: '50% 50%',
           transform: 'scale(1.06)',
-          filter: 'contrast(1.26) brightness(0.94)',
+          filter: borderless ? 'contrast(1.12) brightness(0.98)' : 'contrast(1.2) brightness(0.96)',
           mixBlendMode: 'lighten',
           display: 'block',
           pointerEvents: 'none',
           opacity: playing ? 1 : 0,
-          transition: 'opacity 140ms ease',
+          transition: 'opacity 320ms cubic-bezier(0.22, 1, 0.36, 1)',
         }}
       />
       {!borderless && (
@@ -137,7 +143,7 @@ export function LogoVideoMark({
 export default function AjilLogo({ size = 36, wordmarkSize = 21 }) {
   return (
     <div style={{ display: 'inline-flex', alignItems: 'center', gap: 10, whiteSpace: 'nowrap' }}>
-      <LogoVideoMark size={size} loop playbackRate={1.35} />
+      <LogoVideoMark size={size} loop playbackRate={1.25} />
       <span
         style={{
           fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",

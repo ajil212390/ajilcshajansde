@@ -2,9 +2,8 @@ import React, { useEffect, useRef, useState } from 'react';
 import { LogoVideoMark } from './AjilLogo';
 
 /**
- * Architectural opening reveal featuring the slashing video logo mark
- * emerging straight from darkness (no pre-flash static logo) inside the
- * exact 88x88 emblem space, followed by a smooth silk curtain lift.
+ * Architectural opening reveal whose obsidian slate radial backdrop matches
+ * the exact dark studio atmosphere of the slashing logo video, with silky eased transitions.
  */
 export default function IntroSplash({ onComplete }) {
   const [phase, setPhase] = useState('enter'); // 'enter' | 'lift' | 'done'
@@ -17,14 +16,13 @@ export default function IntroSplash({ onComplete }) {
     setTimeout(() => {
       setPhase('done');
       onComplete?.();
-    }, 580);
+    }, 820);
   };
 
   useEffect(() => {
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    // Failsafe timer if autoplay finishes early or stalls (~2.85s at 1.4x playback)
-    const fallbackTimer = setTimeout(triggerLift, 3600);
+    const fallbackTimer = setTimeout(triggerLift, 3850);
     return () => {
       clearTimeout(fallbackTimer);
       document.body.style.overflow = prev;
@@ -40,31 +38,28 @@ export default function IntroSplash({ onComplete }) {
       aria-label="Portfolio opening screen"
       style={{
         ...st.curtain,
-        transform: isLifting ? 'translateY(-102%)' : 'translateY(0%)',
-        borderBottomLeftRadius: isLifting ? 36 : 0,
-        borderBottomRightRadius: isLifting ? 36 : 0,
+        opacity: isLifting ? 0 : 1,
+        transform: isLifting ? 'translateY(-100%)' : 'translateY(0%)',
+        borderBottomLeftRadius: isLifting ? 42 : 0,
+        borderBottomRightRadius: isLifting ? 42 : 0,
       }}
     >
-      <div style={st.dotGrid} aria-hidden="true" />
       <div style={st.spotlight} aria-hidden="true" />
 
       <div
         style={{
           ...st.stage,
           opacity: isLifting ? 0 : 1,
-          transform: isLifting ? 'translateY(-22px) scale(0.98)' : 'translateY(0) scale(1)',
+          transform: isLifting ? 'translateY(-18px) scale(0.985)' : 'translateY(0) scale(1)',
         }}
       >
-        {/* Exact 88x88 badge space inside 116x116 emblemShell; borderless so sparks ignite from darkness */}
         <div style={st.emblemShell}>
-          <div style={st.logoBadgeWrap}>
-            <LogoVideoMark
-              size={88}
-              playbackRate={1.4}
-              borderless
-              onEnded={() => setTimeout(triggerLift, 180)}
-            />
-          </div>
+          <LogoVideoMark
+            size={96}
+            playbackRate={1.25}
+            borderless
+            onEnded={() => setTimeout(triggerLift, 240)}
+          />
         </div>
 
         <div style={st.textMask}>
@@ -92,34 +87,24 @@ const st = {
     position: 'fixed',
     inset: 0,
     zIndex: 999,
-    background: '#050507',
+    background:
+      'radial-gradient(circle at 50% 45%, #16181D 0%, #0C0D10 42%, #050507 100%)',
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
     transition:
-      'transform 580ms cubic-bezier(0.76, 0, 0.24, 1), border-radius 450ms ease',
+      'transform 820ms cubic-bezier(0.22, 1, 0.36, 1), opacity 680ms cubic-bezier(0.22, 1, 0.36, 1), border-radius 600ms ease',
     boxShadow: '0 24px 80px rgba(0, 0, 0, 0.95)',
     overflow: 'hidden',
   },
-  dotGrid: {
-    position: 'absolute',
-    inset: 0,
-    backgroundImage:
-      'radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px)',
-    backgroundSize: '28px 28px',
-    maskImage: 'radial-gradient(circle at center, black 12%, transparent 66%)',
-    WebkitMaskImage: 'radial-gradient(circle at center, black 12%, transparent 66%)',
-    opacity: 0.45,
-    pointerEvents: 'none',
-  },
   spotlight: {
     position: 'absolute',
-    width: 480,
-    height: 480,
+    width: 520,
+    height: 520,
     borderRadius: '50%',
     background:
-      'radial-gradient(circle, rgba(255, 255, 255, 0.065) 0%, rgba(255, 77, 90, 0.07) 38%, transparent 72%)',
-    filter: 'blur(38px)',
+      'radial-gradient(circle, rgba(255, 255, 255, 0.045) 0%, rgba(255, 77, 90, 0.035) 38%, transparent 72%)',
+    filter: 'blur(48px)',
     pointerEvents: 'none',
   },
   stage: {
@@ -130,22 +115,16 @@ const st = {
     textAlign: 'center',
     gap: 14,
     padding: '0 24px',
-    transition: 'opacity 320ms ease, transform 420ms cubic-bezier(0.22, 1, 0.36, 1)',
+    transition:
+      'opacity 520ms cubic-bezier(0.22, 1, 0.36, 1), transform 580ms cubic-bezier(0.22, 1, 0.36, 1)',
   },
   emblemShell: {
     position: 'relative',
-    width: 116,
-    height: 116,
+    width: 112,
+    height: 112,
     display: 'flex',
     alignItems: 'center',
     justifyContent: 'center',
-  },
-  logoBadgeWrap: {
-    position: 'relative',
-    width: 88,
-    height: 88,
-    borderRadius: 22,
-    overflow: 'hidden',
   },
   textMask: {
     overflow: 'hidden',

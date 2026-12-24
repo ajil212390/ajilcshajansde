@@ -947,7 +947,7 @@ export default function App() {
           <div className="bw-card reveal-bw bw-contact-card" style={styles.contactCard}>
             <div className="bw-contact-head" style={styles.contactProfileRow}>
               <div style={styles.contactLogoBadge} className="bw-beacon bw-contact-badge">
-                <LogoVideoMark size={56} loop playbackRate={1.35} />
+                <LogoVideoMark size={56} loop playbackRate={1.25} />
               </div>
               <div style={{ minWidth: 0 }}>
                 <span className="mono-font" style={styles.kicker}>07 / CONNECT</span>
@@ -1023,7 +1023,7 @@ export default function App() {
           </div>
 
           {[
-            { id: 'top', idx: 0, label: 'Hero', Icon: Home },
+            { id: 'top', idx: 0, label: 'Home', Icon: Home },
             { id: 'projects', idx: 1, label: 'Apps', Icon: Smartphone },
             { id: 'experience', idx: 2, label: 'Work', Icon: Briefcase },
             { id: 'ai-work', idx: 3, label: 'AI', Icon: Cpu },
