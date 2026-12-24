@@ -450,6 +450,24 @@ a {
   animation: introRoleFade 460ms ease 520ms both;
 }
 
+@keyframes introHaloPulse {
+  0% {
+    opacity: 0;
+    transform: scale(0.84);
+  }
+  45% {
+    opacity: 0.75;
+  }
+  100% {
+    opacity: 0;
+    transform: scale(1.18);
+  }
+}
+
+.intro-halo-pulse {
+  animation: introHaloPulse 1.3s cubic-bezier(0.22, 1, 0.36, 1) 180ms infinite;
+}
+
 /* Cinema Lightbox & Mobile Wow Animations */
 @keyframes lightboxPop {
   0% {

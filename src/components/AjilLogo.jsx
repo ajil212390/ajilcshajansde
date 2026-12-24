@@ -2,7 +2,7 @@ import React from 'react';
 
 /**
  * Displays the bespoke generated faceted monochrome + coral-red "A" logo mark
- * paired with crisp Plus Jakarta Sans "Ajil.env" wordmark typography.
+ * paired with crisp Plus Jakarta Sans "Ajil" wordmark typography.
  */
 export function AjilMark({ size = 38 }) {
   return (
@@ -36,22 +36,13 @@ export default function AjilLogo({ size = 36, wordmarkSize = 21 }) {
           fontWeight: 800,
           fontSize: wordmarkSize,
           lineHeight: 1,
-          letterSpacing: '-0.045em',
+          letterSpacing: '-0.04em',
           color: '#FFFFFF',
           display: 'inline-flex',
-          alignItems: 'baseline',
+          alignItems: 'center',
         }}
       >
         Ajil
-        <span
-          style={{
-            color: '#FF4D5A',
-            fontWeight: 800,
-            letterSpacing: '-0.03em',
-          }}
-        >
-          .env
-        </span>
       </span>
     </div>
   );

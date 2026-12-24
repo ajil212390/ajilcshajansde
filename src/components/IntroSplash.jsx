@@ -1,8 +1,8 @@
 import React, { useEffect, useRef, useState } from 'react';
 
 /**
- * Clean luxury editorial opening reveal featuring Ajil's bespoke generated logo,
- * masked typography entrance, coral hairline draw, and silk vertical curtain lift.
+ * Refined architectural opening reveal featuring Ajil's bespoke A mark,
+ * precision dot-grid studio depth, technical kinetic title, and silk curtain lift.
  */
 export default function IntroSplash({ onComplete }) {
   const [phase, setPhase] = useState('enter'); // 'enter' | 'lift' | 'done'
@@ -15,13 +15,13 @@ export default function IntroSplash({ onComplete }) {
     setTimeout(() => {
       setPhase('done');
       onComplete?.();
-    }, 600);
+    }, 620);
   };
 
   useEffect(() => {
     const prev = document.body.style.overflow;
     document.body.style.overflow = 'hidden';
-    const timer = setTimeout(dismiss, 1300);
+    const timer = setTimeout(dismiss, 1450);
     return () => {
       clearTimeout(timer);
       document.body.style.overflow = prev;
@@ -52,8 +52,9 @@ export default function IntroSplash({ onComplete }) {
         borderBottomRightRadius: isLifting ? 36 : 0,
       }}
     >
-      {/* Subtle atmospheric obsidian studio spotlight */}
-      <div style={st.spotlight} />
+      {/* Subtle Architectural Dot-Grid + Atmospheric Spotlight */}
+      <div style={st.dotGrid} aria-hidden="true" />
+      <div style={st.spotlight} aria-hidden="true" />
 
       <div
         style={{
@@ -62,24 +63,31 @@ export default function IntroSplash({ onComplete }) {
           transform: isLifting ? 'translateY(-24px) scale(0.98)' : 'translateY(0) scale(1)',
         }}
       >
-        {/* Bespoke generated A monogram emblem with sleek light-sheen sweep */}
-        <div className="intro-emblem-pop" style={st.logoBadgeWrap}>
-          <img src="/ajil-logo.png" alt="Ajil logo" style={st.logoImg} />
-          <span aria-hidden="true" className="intro-sheen-bar" style={st.sheenBar} />
-        </div>
-
-        {/* Clean editorial masked upward name reveal */}
-        <div style={st.textMask}>
-          <div className="intro-name-slide" style={st.nameRow}>
-            Ajil C Shajan<span style={{ color: '#FF4D5A' }}>.</span>
+        {/* Subtle Optical Precision Ring + Bespoke Faceted A Logo */}
+        <div style={st.emblemShell}>
+          <div className="intro-halo-pulse" style={st.haloRing} aria-hidden="true" />
+          <div className="intro-emblem-pop" style={st.logoBadgeWrap}>
+            <img src="/ajil-logo.png" alt="Ajil logo" style={st.logoImg} />
+            <span aria-hidden="true" className="intro-sheen-bar" style={st.sheenBar} />
           </div>
         </div>
 
-        {/* Thin coral-red signature draw hairline */}
+        {/* Technical Masked Editorial Title Reveal */}
+        <div style={st.textMask}>
+          <div className="intro-name-slide" style={st.techHeadline}>
+            <span>BUILD</span>
+            <span style={st.coralSep}>/</span>
+            <span>SCALE</span>
+            <span style={st.coralSep}>/</span>
+            <span>SHIP</span>
+          </div>
+        </div>
+
+        {/* Thin coral-to-white laser draw hairline */}
         <div className="intro-line-draw" style={st.coralLine} />
 
         <div className="mono-font intro-role-fade" style={st.roleLine}>
-          FULL-STACK &amp; MOBILE DEVELOPER
+          API · MOBILE · WEB ARCHITECTURE
         </div>
       </div>
 
@@ -109,14 +117,25 @@ const st = {
     boxShadow: '0 24px 80px rgba(0, 0, 0, 0.95)',
     overflow: 'hidden',
   },
+  dotGrid: {
+    position: 'absolute',
+    inset: 0,
+    backgroundImage:
+      'radial-gradient(rgba(255, 255, 255, 0.14) 1px, transparent 1px)',
+    backgroundSize: '28px 28px',
+    maskImage: 'radial-gradient(circle at center, black 12%, transparent 66%)',
+    WebkitMaskImage: 'radial-gradient(circle at center, black 12%, transparent 66%)',
+    opacity: 0.45,
+    pointerEvents: 'none',
+  },
   spotlight: {
     position: 'absolute',
-    width: 460,
-    height: 460,
+    width: 480,
+    height: 480,
     borderRadius: '50%',
     background:
-      'radial-gradient(circle, rgba(255, 255, 255, 0.06) 0%, rgba(255, 77, 90, 0.05) 38%, transparent 72%)',
-    filter: 'blur(36px)',
+      'radial-gradient(circle, rgba(255, 255, 255, 0.065) 0%, rgba(255, 77, 90, 0.07) 38%, transparent 72%)',
+    filter: 'blur(38px)',
     pointerEvents: 'none',
   },
   stage: {
@@ -129,15 +148,30 @@ const st = {
     padding: '0 24px',
     transition: 'opacity 320ms ease, transform 420ms cubic-bezier(0.22, 1, 0.36, 1)',
   },
+  emblemShell: {
+    position: 'relative',
+    width: 116,
+    height: 116,
+    display: 'flex',
+    alignItems: 'center',
+    justifyContent: 'center',
+  },
+  haloRing: {
+    position: 'absolute',
+    inset: 0,
+    borderRadius: 30,
+    border: '1px solid rgba(255, 77, 90, 0.32)',
+    pointerEvents: 'none',
+  },
   logoBadgeWrap: {
     position: 'relative',
     width: 88,
     height: 88,
     borderRadius: 22,
     overflow: 'hidden',
-    border: '1.5px solid rgba(255, 255, 255, 0.2)',
+    border: '1.5px solid rgba(255, 255, 255, 0.22)',
     background: '#060606',
-    boxShadow: '0 24px 56px rgba(0, 0, 0, 0.85), 0 0 40px rgba(255, 77, 90, 0.14)',
+    boxShadow: '0 24px 56px rgba(0, 0, 0, 0.85), 0 0 40px rgba(255, 77, 90, 0.16)',
   },
   logoImg: {
     width: '100%',
@@ -149,23 +183,30 @@ const st = {
     position: 'absolute',
     inset: 0,
     background:
-      'linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.28) 50%, transparent 70%)',
+      'linear-gradient(115deg, transparent 30%, rgba(255, 255, 255, 0.32) 50%, transparent 70%)',
     pointerEvents: 'none',
   },
   textMask: {
     overflow: 'hidden',
-    paddingTop: 4,
+    paddingTop: 2,
   },
-  nameRow: {
+  techHeadline: {
     fontFamily: "'Plus Jakarta Sans', 'Inter', sans-serif",
-    fontSize: 'clamp(1.65rem, 5vw, 2.35rem)',
+    fontSize: 'clamp(1.45rem, 4.4vw, 2.05rem)',
     fontWeight: 800,
-    letterSpacing: '-0.04em',
-    lineHeight: 1.05,
+    letterSpacing: '0.06em',
+    lineHeight: 1.08,
     color: '#FFFFFF',
+    display: 'inline-flex',
+    alignItems: 'center',
+    gap: 10,
+  },
+  coralSep: {
+    color: '#FF4D5A',
+    fontWeight: 700,
   },
   coralLine: {
-    width: 64,
+    width: 78,
     height: 2,
     borderRadius: 999,
     background: 'linear-gradient(90deg, #FF4D5A 0%, #FFFFFF 100%)',
@@ -174,7 +215,7 @@ const st = {
   roleLine: {
     fontSize: 10.5,
     letterSpacing: '0.2em',
-    color: '#8E8E98',
+    color: '#A1A1AA',
   },
   skipBtn: {
     position: 'absolute',
