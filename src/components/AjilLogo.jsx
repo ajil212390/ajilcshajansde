@@ -53,6 +53,7 @@ export function LogoVideoMark({
   loop = false,
   playbackRate = 1.25,
   onStart,
+  onProgress,
   onEnded,
   borderless = false,
   paused = false,
@@ -60,6 +61,24 @@ export function LogoVideoMark({
   const wrapRef = useRef(null);
   const vidRef = useRef(null);
   const startedRef = useRef(false);
+
+  useEffect(() => {
+    const v = vidRef.current;
+    if (!v || !onProgress) return;
+    let rafId = 0;
+    const tick = () => {
+      if (v.duration && Number.isFinite(v.duration) && v.duration > 0) {
+        onProgress(Math.min(1, Math.max(0, v.currentTime / v.duration)));
+      }
+      if (!v.ended) {
+        rafId = requestAnimationFrame(tick);
+      } else {
+        onProgress(1);
+      }
+    };
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
+  }, [onProgress]);
 
   useEffect(() => {
     const v = vidRef.current;
